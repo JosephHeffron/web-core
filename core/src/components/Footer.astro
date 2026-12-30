@@ -1,14 +1,9 @@
 ---
-import { emailHref, phoneHref, site } from '../lib/site.ts'
+import { addressLines, emailHref, phoneHref, site } from '../lib/site.ts'
 import Brand from './Brand.astro'
 
-const { phone, email, address, hours } = site.contact
+const { phone, email, hours } = site.contact
 const year = new Date().getFullYear()
-const cityLine =
-  address &&
-  [address.city, [address.region, address.postalCode].filter(Boolean).join(' ')]
-    .filter(Boolean)
-    .join(', ')
 ---
 
 <footer>
@@ -29,8 +24,9 @@ const cityLine =
     <address>
       {phoneHref && <a href={phoneHref}>{phone}</a>}
       {emailHref && <a href={emailHref}>{email}</a>}
-      {address?.street && <span>{address.street}</span>}
-      {cityLine && <span>{cityLine}</span>}
+      {addressLines.map((line) => (
+        <span>{line}</span>
+      ))}
       {hours.map((line) => (
         <span>{line}</span>
       ))}

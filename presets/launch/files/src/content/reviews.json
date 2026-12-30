@@ -1,0 +1,10 @@
+[
+  {
+    "id": "first",
+    "order": 1,
+    "quote": "Put the words of a real customer here, with their permission. Leave the list empty until you have one.",
+    "name": "Customer name",
+    "detail": "Job, company",
+    "sample": true
+  }
+]

@@ -1,0 +1,22 @@
+---
+import CallToAction from '../components/CallToAction.astro'
+import EventList from '../components/EventList.astro'
+import PageHeader from '../components/PageHeader.astro'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { upcoming } from '../lib/events.ts'
+import { site } from '../lib/site.ts'
+---
+
+<BaseLayout title="What's on" description={`Coming up at ${site.name}.`}>
+  <PageHeader title="What's on" text="Everything here is free, and you can bring someone." />
+  <div class="wrap body">
+    <EventList events={await upcoming()} level={2} />
+  </div>
+  <CallToAction title="Cannot come, but want to help?" />
+</BaseLayout>
+
+<style>
+  .body {
+    padding-bottom: var(--space-section);
+  }
+</style>

@@ -1,0 +1,64 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import { formatDate } from '../lib/site.ts'
+
+interface Props {
+  events: CollectionEntry<'events'>[]
+  level?: 2 | 3
+}
+const { events, level = 3 } = Astro.props
+const Heading = `h${level}` as 'h2' | 'h3'
+---
+
+{events.length ? (
+  <ul role="list">
+    {events.map(({ data }) => (
+      <li>
+        <p class="when">
+          <time datetime={data.date}>{formatDate(new Date(data.date))}</time>
+          <span>{data.time}</span>
+        </p>
+        <div>
+          <Heading>{data.title}</Heading>
+          <p>{data.place}</p>
+          {data.text && <p class="text">{data.text}</p>}
+        </div>
+      </li>
+    ))}
+  </ul>
+) : (
+  <p>Nothing is planned just now. Ask us what is coming up.</p>
+)}
+
+<style>
+  li {
+    display: grid;
+    gap: var(--space-1) var(--space-5);
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--color-line);
+  }
+
+  :is(h2, h3) {
+    font-size: var(--text-xl);
+  }
+
+  .when {
+    display: grid;
+    align-content: start;
+  }
+
+  time {
+    color: var(--color-accent);
+    font-weight: 700;
+  }
+
+  .text {
+    color: var(--color-muted);
+  }
+
+  @media (--wide) {
+    li {
+      grid-template-columns: 13rem minmax(0, 1fr);
+    }
+  }
+</style>

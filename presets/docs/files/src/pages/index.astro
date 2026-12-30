@@ -1,0 +1,29 @@
+---
+import CallToAction from '../components/CallToAction.astro'
+import DocGroups from '../components/DocGroups.astro'
+import DocSearch from '../components/DocSearch.astro'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { site } from '../lib/site.ts'
+---
+
+<BaseLayout description={site.description}>
+  <div class="section--surface">
+    <div class="wrap top">
+      <h1>{site.tagline}</h1>
+      <p class="lede">{site.description}</p>
+      <DocSearch />
+    </div>
+  </div>
+  <div class="wrap section">
+    <DocGroups />
+  </div>
+  <CallToAction title="Did not find it?" />
+</BaseLayout>
+
+<style>
+  .top {
+    display: grid;
+    gap: var(--space-4);
+    padding-block: var(--space-section);
+  }
+</style>

@@ -1,0 +1,22 @@
+---
+import DocGroups from '../../components/DocGroups.astro'
+import DocSearch from '../../components/DocSearch.astro'
+import PageHeader from '../../components/PageHeader.astro'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { site } from '../../lib/site.ts'
+---
+
+<BaseLayout title="Guides" description={`Every guide from ${site.name}, by subject.`}>
+  <PageHeader title="Guides">
+    <DocSearch />
+  </PageHeader>
+  <div class="wrap body">
+    <DocGroups />
+  </div>
+</BaseLayout>
+
+<style>
+  .body {
+    padding-bottom: var(--space-section);
+  }
+</style>

@@ -105,13 +105,15 @@ export function checkSite({ root, launch = false }) {
 
 function leftovers(root, config) {
   const problems = []
-  const { phone, email } = config.contact
+  const { phone, email, address } = config.contact
   if (isPlaceholderHost(new URL(config.url).hostname))
     problems.push('site.config.json  url is still an example address')
   if (phone && /555\D?01\d\d/.test(phone))
     problems.push('site.config.json  the phone number is still an example')
   if (email && isPlaceholderHost(email.split('@')[1]))
     problems.push('site.config.json  the email is still an example')
+  if (address?.street === '12 Mill Street')
+    problems.push('site.config.json  the address is still an example')
   const content = join(root, 'src/content')
   for (const file of readdirSync(content, { recursive: true })) {
     const text = /\.(md|json)$/.test(file) && readFileSync(join(content, file), 'utf8')

@@ -1,0 +1,99 @@
+/*
+ * The site's look. Colors, type, spacing, corners and breakpoints are set here and
+ * nowhere else; components only ever use these names. Write colors as #rrggbb: the
+ * tests read them and check that every text and background pair is readable.
+ */
+
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('./fonts/bricolage-grotesque.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Page */
+  --color-bg: #eff1f0;
+  --color-surface: #ffffff;
+  --color-text: #121615;
+  --color-muted: #545d5a;
+  --color-line: #cbd1ce;
+
+  /* Links, and the outline round whatever has keyboard focus */
+  --color-accent: #b5300c;
+  --color-focus: #b5300c;
+
+  /* The main button */
+  --color-action: #121615;
+  --color-action-hover: #b5300c;
+  --color-on-action: #ffffff;
+
+  /* Strong bands: the call to action and the footer */
+  --color-band: #121615;
+  --color-on-band: #ffffff;
+  --color-band-muted: #b4bdb9;
+
+  /* Form messages */
+  --color-danger: #a81f1a;
+  --color-success: #17603a;
+
+  /* Type */
+  --font-body:
+    'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-display: var(--font-body);
+  --font-ui: var(--font-body);
+  --display-weight: 700;
+  --display-stretch: 100%;
+  --display-tracking: -0.035em;
+  --display-leading: 1;
+  --body-leading: 1.6;
+
+  /* Sizes grow with the screen, between a phone's and a laptop's */
+  --text-s: 0.9rem;
+  --text-m: 1.0625rem;
+  --text-l: clamp(1.15rem, 1.1rem + 0.3vw, 1.3rem);
+  --text-xl: clamp(1.35rem, 1.25rem + 0.5vw, 1.6rem);
+  --text-2xl: clamp(1.75rem, 1.5rem + 1.2vw, 2.4rem);
+  --text-3xl: clamp(2.5rem, 1.7rem + 3.8vw, 5rem);
+
+  /* Space */
+  --space-1: 0.5rem;
+  --space-2: 0.75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --space-section: clamp(3rem, 2rem + 4vw, 5.5rem);
+
+  /* Shape */
+  --radius: 0px;
+  --radius-button: 0px;
+  --wrap: 78rem;
+  --measure: 42rem;
+}
+
+/* Breakpoints: `@media (--wide)` works in any component. */
+@custom-media --wide (min-width: 48rem);
+@custom-media --narrow (max-width: 47.99rem);
+
+/* Delete this block for a site that is always light. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-bg: #121615;
+    --color-surface: #1d2321;
+    --color-text: #eef1ef;
+    --color-muted: #a7b1ad;
+    --color-line: #38413e;
+    --color-accent: #ff9a75;
+    --color-focus: #ff9a75;
+    --color-action: #eef1ef;
+    --color-action-hover: #ff9a75;
+    --color-on-action: #121615;
+    --color-band: #1d2321;
+    --color-danger: #ffb0a8;
+    --color-success: #8bd4a9;
+  }
+}

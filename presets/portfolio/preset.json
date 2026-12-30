@@ -1,0 +1,40 @@
+{
+  "look": "atelier",
+  "description": "Designer, photographer, maker or studio: projects with large pictures and case studies",
+  "config": {
+    "tagline": "Packaging, signs and books for small makers",
+    "description": "An independent design studio. We make packaging, signs and books for people who make things by hand.",
+    "cta": {
+      "label": "Start a project",
+      "href": "/contact/"
+    },
+    "nav": [
+      {
+        "label": "Work",
+        "href": "/work/"
+      },
+      {
+        "label": "About",
+        "href": "/about/"
+      }
+    ],
+    "footerNav": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      }
+    ],
+    "layout": {
+      "header": "bar",
+      "mobileActions": false
+    }
+  },
+  "guide": [
+    "`src/content/projects/*.md`: one file per project, with its pictures beside it. `order` sorts them; the first four lead the home page.",
+    "A project's `gallery` pictures follow its text. Every picture needs `alt`: what it shows."
+  ]
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "brook",
+    "order": 1,
+    "name": "Imani Brook",
+    "role": "Furniture maker",
+    "text": "Builds chairs from storm-felled trees.",
+    "sample": true
+  },
+  {
+    "id": "vale",
+    "order": 2,
+    "name": "Tomas Vale",
+    "role": "Potter",
+    "text": "Fires a wood kiln four times a year.",
+    "sample": true
+  },
+  {
+    "id": "okafor",
+    "order": 3,
+    "name": "Ruth Okafor",
+    "role": "Textile repairer",
+    "text": "Mends what museums and grandmothers send.",
+    "sample": true
+  }
+]

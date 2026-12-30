@@ -1,0 +1,92 @@
+[
+  {
+    "id": "small",
+    "order": 1,
+    "title": "To start",
+    "items": [
+      {
+        "name": "Charred leeks",
+        "price": "$11",
+        "text": "Hazelnut, brown butter, soft egg",
+        "tags": ["vegetarian", "nuts"]
+      },
+      {
+        "name": "White bean soup",
+        "price": "$9",
+        "text": "Rosemary oil, grilled bread",
+        "tags": ["vegan"]
+      },
+      {
+        "name": "Smoked trout",
+        "price": "$14",
+        "text": "Cucumber, dill, rye"
+      }
+    ],
+    "sample": true
+  },
+  {
+    "id": "large",
+    "order": 2,
+    "title": "Mains",
+    "items": [
+      {
+        "name": "Half chicken from the grill",
+        "price": "$26",
+        "text": "Lemon, green herbs, potatoes in the drippings"
+      },
+      {
+        "name": "Squash and sage dumplings",
+        "price": "$22",
+        "text": "Aged cheese, toasted seeds",
+        "tags": ["vegetarian"]
+      },
+      {
+        "name": "Pork shoulder",
+        "price": "$27",
+        "text": "Cider, cabbage, mustard"
+      }
+    ],
+    "sample": true
+  },
+  {
+    "id": "sweet",
+    "order": 3,
+    "title": "To finish",
+    "items": [
+      {
+        "name": "Apple cake",
+        "price": "$9",
+        "text": "Sour cream, warm caramel",
+        "tags": ["vegetarian"]
+      },
+      {
+        "name": "Two cheeses",
+        "price": "$13",
+        "text": "With honey and crackers"
+      }
+    ],
+    "sample": true
+  },
+  {
+    "id": "drinks",
+    "order": 4,
+    "title": "To drink",
+    "note": "Ask for the wine list at the table.",
+    "items": [
+      {
+        "name": "House red or white",
+        "price": "$9"
+      },
+      {
+        "name": "Cider on tap",
+        "price": "$7"
+      },
+      {
+        "name": "Garden soda",
+        "price": "$5",
+        "tags": ["no alcohol"]
+      }
+    ],
+    "sample": true
+  }
+]

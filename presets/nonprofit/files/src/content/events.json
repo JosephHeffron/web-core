@@ -1,0 +1,31 @@
+[
+  {
+    "id": "planting-day",
+    "order": 1,
+    "title": "Spring planting day",
+    "date": "2027-04-17",
+    "time": "9 am to 1 pm",
+    "place": "Mill Street garden",
+    "text": "Bring gloves. We bring breakfast.",
+    "sample": true
+  },
+  {
+    "id": "plant-swap",
+    "order": 2,
+    "title": "Plant swap",
+    "date": "2027-05-22",
+    "time": "10 am to noon",
+    "place": "Mill Street garden",
+    "sample": true
+  },
+  {
+    "id": "harvest-supper",
+    "order": 3,
+    "title": "Harvest supper",
+    "date": "2027-09-18",
+    "time": "5 pm",
+    "place": "Town hall",
+    "text": "One long table. Everyone is welcome.",
+    "sample": true
+  }
+]

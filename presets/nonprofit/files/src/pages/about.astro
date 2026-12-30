@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content'
+import CallToAction from '../components/CallToAction.astro'
+import PageHeader from '../components/PageHeader.astro'
+import People from '../components/People.astro'
+import Section from '../components/Section.astro'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { items } from '../lib/lists.ts'
+import { site } from '../lib/site.ts'
+---
+
+<BaseLayout title="About" description={`Who runs ${site.name}, and why.`}>
+  <PageHeader title="About" text="Neighbors who got tired of walking past a fenced-off lot." />
+  <div class="wrap prose" data-sample>
+    <p>
+      Replace this with how you began, what you believe, and who you answer to: your board, your
+      registration and your latest accounts.
+    </p>
+  </div>
+  <Section title="Who to ask for">
+    <People items={items(await getCollection('team'))} />
+  </Section>
+  <CallToAction title="Every gift grows something" />
+</BaseLayout>
+
+<style>
+  .prose {
+    max-width: var(--wrap);
+  }
+
+  .prose p {
+    max-width: var(--measure);
+  }
+</style>

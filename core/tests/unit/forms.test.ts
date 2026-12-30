@@ -111,3 +111,17 @@ test('deliver gives an https receiver the message, not a redirect', async () => 
   )
   assert.equal(mode, 'manual')
 })
+
+test('a date must be a real day, and still to come when asked', () => {
+  const date = { name: 'day', label: 'Date', type: 'date', required: true, upcoming: true } as const
+  const problem = (day: string) => validate([date], { day }).errors.day
+  assert.match(problem('')!, /Choose a date/)
+  assert.match(problem('2027-02-30')!, /Choose a date/)
+  assert.match(problem('tomorrow')!, /Choose a date/)
+  assert.match(problem('2020-01-01')!, /still to come/)
+  assert.equal(problem(new Date().toISOString().slice(0, 10)), undefined)
+  assert.equal(
+    validate([{ ...date, upcoming: false }], { day: '2020-01-01' }).errors.day,
+    undefined,
+  )
+})

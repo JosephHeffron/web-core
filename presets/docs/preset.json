@@ -1,0 +1,40 @@
+{
+  "look": "manual",
+  "description": "Help center or manual: grouped pages, side menu, search",
+  "config": {
+    "tagline": "How to set up, use and look after it",
+    "description": "Guides and answers: getting started, everyday tasks and what to do when something goes wrong.",
+    "cta": {
+      "label": "Ask for help",
+      "href": "/contact/"
+    },
+    "nav": [
+      {
+        "label": "Guides",
+        "href": "/docs/"
+      },
+      {
+        "label": "About",
+        "href": "/about/"
+      }
+    ],
+    "footerNav": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      }
+    ],
+    "layout": {
+      "header": "bar",
+      "mobileActions": false
+    }
+  },
+  "guide": [
+    "`src/content/docs/<group>/<page>.md`: one file per page. `order` sorts pages inside a group; `src/content/groups.json` names and sorts the groups.",
+    "Search, the side menu and the previous and next links follow from those files."
+  ]
+}

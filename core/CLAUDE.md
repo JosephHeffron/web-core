@@ -14,7 +14,8 @@ npm run new-page -- "Prices" --nav Prices
 npm run check:launch                    # lists starter text and example details still here
 ```
 
-Agents: dev runs in the background; end it with `npx astro dev stop`. Finish a change with `npm run check`; add `npm run e2e` for layout, menu or form changes.
+Agents: dev runs in the background; end it with `npx astro dev stop`. Finish a change with
+`npm run check`; add `npm run e2e` for layout, menu or form changes.
 
 ## Where things are
 
@@ -34,10 +35,10 @@ Agents: dev runs in the background; end it with `npx astro dev stop`. Finish a c
 
 Read a file's props before using it.
 
-Layouts `BaseLayout` (title, description, noindex, image, schema) and `PageLayout`. Then `Hero`,
-`PageHeader`, `ServiceList` (rows or cards), `ArticleList` (covers or index), `Faq`,
-`CallToAction`, `Button`, `Form`, `Notice`, `ContactLinks`, and `Todo` for facts only the owner has.
-Shared classes in `src/theme/base.css`: `wrap`, `section`, `section-head`, `prose`, `lede`, `actions`.
+Layouts `BaseLayout` and `PageLayout`. Then `Hero`, `PageHeader`, `Section`, `ServiceList`,
+`ArticleList`, `Gallery`, `Reviews`, `Plans`, `PriceList`, `People`, `Visit`, `Faq`, `CallToAction`,
+`Button`, `Form`, `Notice`, `ContactLinks`, and `Todo` for facts only the owner has. Their data shapes
+are in `src/content/collections.ts`. Shared classes: `src/theme/base.css`.
 
 ## Common changes
 

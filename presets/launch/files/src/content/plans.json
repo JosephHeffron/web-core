@@ -1,0 +1,32 @@
+[
+  {
+    "id": "small",
+    "order": 1,
+    "name": "One team",
+    "price": "$0",
+    "text": "For a single team getting started.",
+    "includes": ["Up to 10 people", "Swaps and reminders"],
+    "sample": true
+  },
+  {
+    "id": "site",
+    "order": 2,
+    "name": "One site",
+    "price": "$39",
+    "period": "a month",
+    "text": "For a shop, ward or kitchen.",
+    "includes": ["Up to 60 people", "Manager approval", "Printed weeks"],
+    "featured": true,
+    "sample": true
+  },
+  {
+    "id": "many",
+    "order": 3,
+    "name": "Many sites",
+    "price": "$129",
+    "period": "a month",
+    "text": "For a group with several places to staff.",
+    "includes": ["Any number of people", "People shared between sites", "Export hours for payroll"],
+    "sample": true
+  }
+]

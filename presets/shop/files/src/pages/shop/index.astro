@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content'
+import PageHeader from '../../components/PageHeader.astro'
+import ProductGrid from '../../components/ProductGrid.astro'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { byOrder } from '../../lib/lists.ts'
+import { site } from '../../lib/site.ts'
+---
+
+<BaseLayout title="Shop" description={`Everything ${site.name} has for sale.`}>
+  <PageHeader title="Shop" />
+  <div class="wrap body">
+    <ProductGrid products={byOrder(await getCollection('products'))} />
+  </div>
+</BaseLayout>
+
+<style>
+  .body {
+    padding-bottom: var(--space-section);
+  }
+</style>

@@ -1,0 +1,95 @@
+---
+import { getCollection } from 'astro:content'
+import { Image } from 'astro:assets'
+import Button from '../components/Button.astro'
+import PriceList from '../components/PriceList.astro'
+import Section from '../components/Section.astro'
+import Visit from '../components/Visit.astro'
+import table from '../images/table.png'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { byOrder } from '../lib/lists.ts'
+import { site } from '../lib/site.ts'
+
+const sections = byOrder(await getCollection('menu'))
+const mains = sections.find((s) => s.id === 'large') ?? sections[0]
+---
+
+<BaseLayout description={site.description}>
+  <div class="top">
+    <div class="wrap top__text">
+      <h1>{site.tagline}</h1>
+      <p>{site.description}</p>
+      <div class="actions">
+        <Button href={site.cta.href}>{site.cta.label}</Button>
+        <Button href="/menu/" kind="quiet">
+          See the menu
+        </Button>
+      </div>
+    </div>
+    {/* A stand-in for a photo of your own food or room. */}
+    <div class="top__picture" data-sample>
+      <Image
+        src={table}
+        alt="A plate on a dark table, seen from above, with a glass of red wine"
+        width={1400}
+        sizes="(min-width: 48rem) 50vw, 100vw"
+        priority
+      />
+    </div>
+  </div>
+  {mains && (
+    <Section title="On the menu now" link={{ label: 'The whole menu', href: '/menu/' }} split>
+      <PriceList items={mains.data.items} />
+    </Section>
+  )}
+  <Section title="Come and eat" tint>
+    <Visit />
+  </Section>
+</BaseLayout>
+
+<style>
+  .top {
+    --color-focus: currentColor;
+    display: grid;
+    background: var(--color-band);
+    color: var(--color-on-band);
+  }
+
+  .top__text {
+    display: grid;
+    gap: var(--space-4);
+    align-content: center;
+    padding-block: var(--space-section);
+  }
+
+  .top p {
+    max-width: 30rem;
+    color: var(--color-band-muted);
+    font-size: var(--text-l);
+  }
+
+  .top__picture img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 24rem;
+    object-fit: cover;
+  }
+
+  @media (--wide) {
+    .top {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      min-height: 38rem;
+    }
+
+    /* Starts in line with the header, whatever the width of the screen. */
+    .top__text {
+      width: auto;
+      margin: 0 var(--space-6) 0 max(1.25rem, (100vw - var(--wrap)) / 2);
+    }
+
+    .top__picture img {
+      max-height: 46rem;
+    }
+  }
+</style>

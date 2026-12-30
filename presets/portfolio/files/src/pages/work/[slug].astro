@@ -1,0 +1,130 @@
+---
+import { getCollection, render } from 'astro:content'
+import { getImage, Image } from 'astro:assets'
+import Gallery from '../../components/Gallery.astro'
+import PageHeader from '../../components/PageHeader.astro'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { byOrder } from '../../lib/lists.ts'
+import { site } from '../../lib/site.ts'
+
+export async function getStaticPaths() {
+  const projects = byOrder(await getCollection('projects'))
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: projects[(i + 1) % projects.length]! },
+  }))
+}
+
+const { project, next } = Astro.props
+const { title, summary, role, client, year, cover, coverAlt, gallery } = project.data
+const { Content } = await render(project)
+const preview = await getImage({
+  src: cover,
+  width: 1200,
+  height: 630,
+  fit: 'cover',
+  format: 'jpg',
+})
+const facts = [
+  ['Client', client],
+  ['What we did', role],
+  ['Year', String(year)],
+].filter(([, value]) => value)
+const schema = {
+  '@type': 'CreativeWork',
+  name: title,
+  description: summary,
+  dateCreated: String(year),
+  creator: { '@type': 'Organization', name: site.name },
+}
+---
+
+<BaseLayout
+  title={title}
+  description={summary}
+  image={{ src: preview.src, alt: coverAlt }}
+  schema={schema}
+>
+  <article>
+    <PageHeader title={title} text={summary} />
+    <div class="wrap">
+      <Image
+        class="cover"
+        src={cover}
+        alt={coverAlt}
+        width={1600}
+        sizes="(min-width: 80rem) 78rem, 100vw"
+        priority
+      />
+      <div class="text">
+        <dl>
+          {facts.map(([term, value]) => (
+            <div>
+              <dt>{term}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div class="prose">
+          <Content />
+        </div>
+      </div>
+      {gallery.length > 0 && <Gallery items={gallery} />}
+    </div>
+  </article>
+  {next !== project && (
+    <nav class="wrap next" aria-label="More work">
+      <p>Next project</p>
+      <a href={`/work/${next.id}/`}>{next.data.title}</a>
+    </nav>
+  )}
+</BaseLayout>
+
+<style>
+  .cover {
+    display: block;
+    width: 100%;
+    max-height: 52rem;
+    border-radius: var(--radius);
+    object-fit: cover;
+  }
+
+  .text {
+    display: grid;
+    gap: var(--space-5) var(--space-6);
+    padding-block: var(--space-6);
+  }
+
+  dl {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+  }
+
+  dt {
+    color: var(--color-muted);
+    font-size: var(--text-s);
+  }
+
+  dd {
+    font-weight: 600;
+  }
+
+  .next {
+    padding-block: var(--space-section);
+  }
+
+  .next a {
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+    line-height: var(--display-leading);
+  }
+
+  @media (--wide) {
+    .text {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+  }
+</style>

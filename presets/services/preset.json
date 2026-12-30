@@ -1,4 +1,5 @@
 {
+  "look": "workshop",
   "description": "Local trade or home service: quote form first, services, service areas",
   "config": {
     "tagline": "Fences, decks and gates, repaired properly",

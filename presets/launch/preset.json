@@ -1,0 +1,48 @@
+{
+  "look": "signal",
+  "description": "App or product: what it does, pricing, changes, waitlist",
+  "config": {
+    "tagline": "The shift calendar your team will actually read",
+    "description": "Plan shifts, swap them and see who is on tonight. One calendar for teams that never all sit at a desk.",
+    "cta": {
+      "label": "Join the waitlist",
+      "href": "/waitlist/"
+    },
+    "nav": [
+      {
+        "label": "Features",
+        "href": "/#features"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "What's new",
+        "href": "/changes/"
+      }
+    ],
+    "footerNav": [
+      {
+        "label": "About",
+        "href": "/about/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      }
+    ],
+    "layout": {
+      "header": "bar",
+      "mobileActions": false
+    }
+  },
+  "guide": [
+    "`src/content/features/*.md`: one file per feature, with its picture. `plans.json`, `faqs.json` and `reviews.json` fill the pricing and home pages; the home page hides reviews while the list is empty.",
+    "`src/content/changes/*.md`: one file per release, on What's new. When the product is out, point `cta` at the sign-up address."
+  ]
+}

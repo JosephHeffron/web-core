@@ -1,4 +1,5 @@
 {
+  "look": "journal",
   "description": "Magazine, journal or blog: articles, topics, readable detail pages, RSS",
   "config": {
     "tagline": "Practical essays on doing ordinary things well",

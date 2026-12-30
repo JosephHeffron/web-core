@@ -28,6 +28,7 @@ const SKIP = new Set([
   'playwright-report',
   'test-results',
   'settings.local.json',
+  'look.json',
 ])
 
 const json = (file) => JSON.parse(readFileSync(file, 'utf8'))
@@ -35,6 +36,10 @@ const save = (file, data) => writeFileSync(file, `${JSON.stringify(data, null, 2
 const folders = (dir) => readdirSync(join(starter, dir)).sort()
 
 export const presets = () => ['blank', ...folders('presets')]
+export const looks = () => ['plain', ...folders('looks')]
+/** What a preset or look is for, in one line. */
+export const describe = (dir, name) =>
+  json(join(starter, dir, name, `${dir.slice(0, -1)}.json`)).description
 export const hosts = () => ['node', ...folders('hosts')]
 
 const fail = (message) => {
@@ -63,6 +68,7 @@ export function plan(options) {
     )
   oneOf('preset', preset, presets())
   oneOf('host', host, hosts())
+  if (options.look) oneOf('look', options.look, looks())
 
   const base = json(join(starter, 'core/site.config.json'))
   onlyKeys('site', site, [...Object.keys(base), 'extraHosts'])
@@ -88,10 +94,10 @@ export function plan(options) {
 
   const presetDir = preset === 'blank' ? null : join(starter, 'presets', preset)
   const hostDir = host === 'node' ? null : join(starter, 'hosts', host)
-  const themeFile = [presetDir && join(presetDir, 'files'), join(starter, 'core')]
-    .filter(Boolean)
-    .map((dir) => join(dir, 'src/theme/theme.css'))
-    .find(existsSync)
+  const presetConfig = presetDir ? json(join(presetDir, 'preset.json')) : null
+  const look = options.look ?? presetConfig?.look ?? 'plain'
+  const lookDir = look === 'plain' ? null : join(starter, 'looks', look)
+  const themeFile = join(lookDir ?? join(starter, 'core/src/theme'), 'theme.css')
   const css = readFileSync(themeFile, 'utf8')
   for (const [name, value] of Object.entries(theme)) {
     if (!new RegExp(`--color-${name.replace(/[^\w-]/g, '')}:`).test(css) || /[^\w-]/.test(name)) {
@@ -112,26 +118,32 @@ export function plan(options) {
   if (lstatSync(dest, { throwIfNoEntry: false }))
     fail(`${dest} already exists. Nothing was changed. Choose another name or --dest.`)
 
-  const presetConfig = presetDir ? json(join(presetDir, 'preset.json')) : null
   const config = {
     ...base,
     ...presetConfig?.config,
     name: titleCase(slug),
     ...site,
     url,
-    contact: { ...base.contact, email: `hello@${slug}.example.com`, ...site.contact },
+    contact: {
+      ...base.contact,
+      ...presetConfig?.config.contact,
+      email: `hello@${slug}.example.com`,
+      ...site.contact,
+    },
     layout: { ...base.layout, ...presetConfig?.config.layout, ...site.layout },
   }
-  return { slug, preset, host, dest, config, theme, presetDir, hostDir, guide: presetConfig?.guide }
+  const guide = presetConfig?.guide
+  return { slug, preset, look, host, dest, config, theme, presetDir, lookDir, hostDir, guide }
 }
 
 export function create(options) {
-  const { slug, preset, host, dest, config, theme, presetDir, hostDir, guide } = plan(options)
+  const site = plan(options)
+  const { slug, preset, look, host, dest, config, theme, presetDir, lookDir, hostDir, guide } = site
   mkdirSync(dirname(dest), { recursive: true })
   // Built beside its final place, then moved there in one step: a failure leaves nothing behind.
   const work = join(dirname(dest), `.${slug}-${randomUUID()}`)
-  const copy = (from) =>
-    cpSync(from, work, {
+  const copy = (from, to = work) =>
+    cpSync(from, to, {
       recursive: true,
       filter: (path) => {
         if (from !== path && SKIP.has(basename(path))) return false
@@ -142,10 +154,11 @@ export function create(options) {
   try {
     copy(join(starter, 'core'))
     if (presetDir) copy(join(presetDir, 'files'))
+    if (lookDir) copy(lookDir, join(work, 'src/theme'))
     if (hostDir) copy(join(hostDir, 'files'))
 
     save(join(work, 'site.config.json'), config)
-    writePackage(work, { slug, preset, hostDir })
+    writePackage(work, { slug, preset, look, hostDir })
     if (Object.keys(theme).length) recolor(work, theme)
     const compose = join(work, 'deploy/compose.yml')
     if (existsSync(compose)) {
@@ -167,14 +180,14 @@ export function create(options) {
     rmSync(work, { recursive: true, force: true })
     throw error
   }
-  return { dest, preset, host, name: config.name }
+  return { dest, preset, look, host, name: config.name }
 }
 
-function writePackage(work, { slug, preset, hostDir }) {
+function writePackage(work, { slug, preset, look, hostDir }) {
   const file = join(work, 'package.json')
   const pkg = json(file)
   pkg.name = slug
-  pkg.webCore = { version: json(join(starter, 'package.json')).version, preset }
+  pkg.webCore = { version: json(join(starter, 'package.json')).version, preset, look }
   const lockFile = join(work, 'package-lock.json')
   if (hostDir) {
     const host = json(join(hostDir, 'host.json'))

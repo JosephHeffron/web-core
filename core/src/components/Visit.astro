@@ -1,0 +1,71 @@
+---
+// Address, hours and a link to directions, all from site.config.json. A link and not a map in the
+// page: a map would let another company follow every visitor.
+import { addressLines, phoneHref, site } from '../lib/site.ts'
+import Button from './Button.astro'
+import Todo from './Todo.astro'
+
+const { hours, phone } = site.contact
+const place = `${site.name}, ${addressLines.join(', ')}`
+const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(place)}`
+---
+
+<div class="visit">
+  <div>
+    <h3>Where</h3>
+    {addressLines.length ? (
+      <>
+        <address>
+          {addressLines.map((line) => (
+            <span>{line}</span>
+          ))}
+        </address>
+        <Button href={directions} kind="quiet">
+          Get directions
+        </Button>
+      </>
+    ) : (
+      <Todo>the address, as "address" in site.config.json</Todo>
+    )}
+  </div>
+  <div>
+    <h3>When</h3>
+    {hours.length ? (
+      <ul role="list">
+        {hours.map((line) => (
+          <li>{line}</li>
+        ))}
+      </ul>
+    ) : (
+      <Todo>the opening hours, as "hours" in site.config.json</Todo>
+    )}
+    {phoneHref && (
+      <p>
+        Call <a href={phoneHref}>{phone}</a>
+      </p>
+    )}
+  </div>
+</div>
+
+<style>
+  .visit {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+    gap: var(--space-5);
+  }
+
+  .visit > div {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+    align-content: start;
+  }
+
+  address {
+    font-style: normal;
+  }
+
+  address span {
+    display: block;
+  }
+</style>

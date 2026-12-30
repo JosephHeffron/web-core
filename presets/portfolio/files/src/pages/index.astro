@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content'
+import CallToAction from '../components/CallToAction.astro'
+import WorkGrid from '../components/WorkGrid.astro'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { byOrder } from '../lib/lists.ts'
+import { site } from '../lib/site.ts'
+
+const projects = byOrder(await getCollection('projects')).slice(0, 4)
+---
+
+<BaseLayout description={site.description}>
+  <div class="wrap intro">
+    <h1>{site.tagline}</h1>
+    <p class="lede">{site.description}</p>
+  </div>
+  <section class="wrap work" aria-label="Selected work">
+    <WorkGrid projects={projects} />
+    <p>
+      <a href="/work/">See all the work</a>
+    </p>
+  </section>
+  <CallToAction title="Have something that needs a good first impression?" />
+</BaseLayout>
+
+<style>
+  .intro {
+    display: grid;
+    gap: var(--space-4) var(--space-6);
+    padding-block: var(--space-section) var(--space-6);
+  }
+
+  .work {
+    padding-bottom: var(--space-section);
+    font-size: var(--text-l);
+  }
+
+  .work > p {
+    margin-top: var(--space-5);
+  }
+
+  @media (--wide) {
+    .work > p {
+      margin-top: 0;
+    }
+
+    .intro {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      align-items: end;
+    }
+  }
+</style>

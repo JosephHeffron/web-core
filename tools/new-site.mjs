@@ -2,7 +2,12 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { relative } from 'node:path'
 import { parseArgs } from 'node:util'
-import { create, hosts, presets } from './create.mjs'
+import { create, describe, hosts, looks, presets } from './create.mjs'
+
+const choices = (dir, first, names) =>
+  names
+    .map((name) => `    ${name.padEnd(13)}${name === first[0] ? first[1] : describe(dir, name)}`)
+    .join('\n')
 
 const help = `Make a new site.
 
@@ -10,7 +15,12 @@ const help = `Make a new site.
   ./new-site northline --preset services
   ./new-site --config northline.json
 
-  --preset    ${presets().join(', ')}   (blank)
+  --preset    what kind of site
+${choices('presets', ['blank', 'Home, about, contact and privacy (used if you name none)'], presets())}
+
+  --look      colors, type and shapes; each preset has its own unless you choose
+${choices('looks', ['plain', 'System fonts and one blue, light and dark'], looks())}
+
   --host      ${hosts().join(', ')}   (node: your own server)
   --name      the name shown on the site   (from the folder name)
   --url       https://yourdomain.com
@@ -30,6 +40,7 @@ try {
     allowPositionals: true,
     options: {
       preset: text,
+      look: text,
       host: text,
       name: text,
       url: text,
@@ -50,13 +61,13 @@ try {
   if (positionals.length > 1) throw new Error(`Only one site at a time: ${positionals.join(' ')}`)
 
   const file = values.config ? readConfig(values.config) : {}
-  const { preset, host, dest, install, git, name, url, tagline, phone, email } = values
+  const { preset, look, host, dest, install, git, name, url, tagline, phone, email } = values
   const given = (object) =>
     Object.fromEntries(Object.entries(object).filter(([, v]) => v !== undefined))
   const contact = { ...file.site?.contact, ...given({ phone, email }) }
   const site = create({
     ...file,
-    ...given({ slug: positionals[0], preset, host, dest }),
+    ...given({ slug: positionals[0], preset, look, host, dest }),
     site: {
       ...file.site,
       ...given({ name, url, tagline }),
@@ -75,7 +86,7 @@ try {
 
   const folder = relative(process.cwd(), site.dest) || '.'
   const path = /[^\w./-]/.test(folder) ? `'${folder.replaceAll("'", "'\\''")}'` : folder
-  console.log(`Made ${site.name} (${site.preset} preset, ${site.host} host) in ${site.dest}
+  console.log(`Made ${site.name} (${site.preset} preset, ${site.look} look, ${site.host} host) in ${site.dest}
 
 Next:
   cd ${path} && ${install ? '' : 'npm ci && '}npm run dev
@@ -93,7 +104,7 @@ function readConfig(path) {
   } catch (error) {
     throw new Error(`Could not read ${path}: ${error.message}`, { cause: error })
   }
-  const known = ['$schema', 'slug', 'preset', 'host', 'dest', 'site', 'theme']
+  const known = ['$schema', 'slug', 'preset', 'look', 'host', 'dest', 'site', 'theme']
   for (const key of Object.keys(config))
     if (!known.includes(key))
       throw new Error(

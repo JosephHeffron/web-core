@@ -1,0 +1,48 @@
+{
+  "look": "poster",
+  "description": "Conference, festival or workshop: one long page with date, schedule, speakers, tickets",
+  "config": {
+    "tagline": "One day about making things by hand",
+    "description": "Short talks, two workshops and a long lunch for people who make things. One day, one room.",
+    "cta": {
+      "label": "Get a ticket",
+      "href": "/register/"
+    },
+    "nav": [
+      {
+        "label": "Schedule",
+        "href": "/#schedule"
+      },
+      {
+        "label": "Speakers",
+        "href": "/#speakers"
+      },
+      {
+        "label": "Tickets",
+        "href": "/#tickets"
+      },
+      {
+        "label": "Venue",
+        "href": "/#venue"
+      }
+    ],
+    "footerNav": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      }
+    ],
+    "layout": {
+      "header": "bar",
+      "mobileActions": false
+    }
+  },
+  "guide": [
+    "`src/event.ts`: the date, times, time zone and place. The page and the search listing follow from it.",
+    "`src/content/`: `schedule.json`, `speakers.json`, `tickets.json` and `faqs.json`. The register form offers the tickets by name; it takes no payment."
+  ]
+}

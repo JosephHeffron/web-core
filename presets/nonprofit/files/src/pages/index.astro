@@ -1,0 +1,61 @@
+---
+import { getCollection } from 'astro:content'
+import { Image } from 'astro:assets'
+import Button from '../components/Button.astro'
+import CallToAction from '../components/CallToAction.astro'
+import EventList from '../components/EventList.astro'
+import Hero from '../components/Hero.astro'
+import Section from '../components/Section.astro'
+import ServiceList from '../components/ServiceList.astro'
+import garden from '../images/garden.png'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { upcoming } from '../lib/events.ts'
+import { byOrder } from '../lib/lists.ts'
+import { site } from '../lib/site.ts'
+
+const programs = byOrder(await getCollection('programs'))
+const events = (await upcoming()).slice(0, 3)
+---
+
+<BaseLayout description={site.description}>
+  <Hero title={site.tagline} text={site.description}>
+    <Button href={site.cta.href}>{site.cta.label}</Button>
+    <Button href="/volunteer/" kind="quiet">
+      Volunteer
+    </Button>
+    {/* A stand-in for a photo of your own people. */}
+    <div slot="aside" data-sample>
+      <Image
+        class="picture"
+        src={garden}
+        alt="Three raised garden beds under a low sun"
+        width={1200}
+        sizes="(min-width: 48rem) 45vw, 100vw"
+        priority
+      />
+    </div>
+  </Hero>
+  <Section title="What we do" link={{ label: 'All programs', href: '/programs/' }} tint>
+    <ServiceList
+      items={programs.map(({ id, data }) => ({
+        title: data.title,
+        text: data.summary,
+        href: `/programs/${id}/`,
+      }))}
+    />
+  </Section>
+  <Section title="Coming up" link={{ label: "What's on", href: '/events/' }} split>
+    <EventList events={events} />
+  </Section>
+  <CallToAction title="Every gift grows something" />
+</BaseLayout>
+
+<style>
+  .picture {
+    display: block;
+    width: 100%;
+    border-radius: var(--radius);
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+</style>

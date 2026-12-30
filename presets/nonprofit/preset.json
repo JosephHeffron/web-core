@@ -1,0 +1,48 @@
+{
+  "look": "commons",
+  "description": "Church, charity or club: what you do, what is on, giving, volunteering",
+  "config": {
+    "tagline": "A garden for the whole neighborhood",
+    "description": "We turn empty lots into shared gardens, teach people to grow food, and give away what we pick.",
+    "cta": {
+      "label": "Give",
+      "href": "/give/"
+    },
+    "nav": [
+      {
+        "label": "What we do",
+        "href": "/programs/"
+      },
+      {
+        "label": "What's on",
+        "href": "/events/"
+      },
+      {
+        "label": "Volunteer",
+        "href": "/volunteer/"
+      },
+      {
+        "label": "About",
+        "href": "/about/"
+      }
+    ],
+    "footerNav": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      }
+    ],
+    "layout": {
+      "header": "bar",
+      "mobileActions": false
+    }
+  },
+  "guide": [
+    "`src/content/programs/*.md`: one file per program. `src/content/team.json`: the people on the About page.",
+    "`src/content/events.json`: dated events. Past ones drop off at the next build. `src/giving.ts`: the giving link, tax wording and what gifts pay for."
+  ]
+}

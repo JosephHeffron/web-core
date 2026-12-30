@@ -1,0 +1,155 @@
+---
+import { getCollection, render } from 'astro:content'
+import { getImage, Image } from 'astro:assets'
+import Button from '../../components/Button.astro'
+import ContactLinks from '../../components/ContactLinks.astro'
+import Form from '../../components/Form.astro'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { priceOf } from '../../lib/products.ts'
+import { absoluteUrl, site } from '../../lib/site.ts'
+
+export async function getStaticPaths() {
+  const products = await getCollection('products')
+  return products.map((product) => ({ params: { slug: product.id }, props: { product } }))
+}
+
+const { product } = Astro.props
+const { title, summary, price, currency, image, imageAlt, buyUrl, soldOut, details } = product.data
+const { Content } = await render(product)
+const preview = await getImage({
+  src: image,
+  width: 1200,
+  height: 630,
+  fit: 'cover',
+  format: 'jpg',
+})
+const schema = {
+  '@type': 'Product',
+  name: title,
+  description: summary,
+  image: absoluteUrl(preview.src),
+  brand: { '@type': 'Brand', name: site.name },
+  offers: {
+    '@type': 'Offer',
+    price,
+    priceCurrency: currency,
+    availability: `https://schema.org/${soldOut ? 'SoldOut' : 'InStock'}`,
+    url: absoluteUrl(Astro.url.pathname),
+  },
+}
+---
+
+<BaseLayout
+  title={title}
+  description={summary}
+  image={{ src: preview.src, alt: imageAlt }}
+  schema={schema}
+>
+  <div class="wrap product">
+    <Image
+      src={image}
+      alt={imageAlt}
+      width={1200}
+      sizes="(min-width: 48rem) 50vw, 100vw"
+      priority
+    />
+    <div class="text">
+      <p>
+        <a href="/shop/">Shop</a>
+      </p>
+      <h1>{title}</h1>
+      <p class="price">{priceOf(product)}</p>
+      <p class="lede">{summary}</p>
+      <Content />
+      {details.length > 0 && (
+        <ul>
+          {details.map((line) => (
+            <li>{line}</li>
+          ))}
+        </ul>
+      )}
+      {soldOut ? (
+        <div class="buy">
+          <p>
+            <strong>Sold out.</strong>
+          </p>
+          <ContactLinks lead="Ask when there will be more:" />
+        </div>
+      ) : buyUrl ? (
+        <div class="buy">
+          <Button href={buyUrl}>Buy now</Button>
+          <p>
+            Payment is taken on a secure page run by our payment company.{' '}
+            <a href="/delivery/">Delivery and returns</a>
+          </p>
+        </div>
+      ) : (
+        <section class="buy" aria-labelledby="order">
+          <h2 id="order">Order one</h2>
+          <p>
+            Send a request and we will write back to confirm it. Nothing is charged here.{' '}
+            <a href="/delivery/">Delivery and returns</a>
+          </p>
+          <Form id="order" values={{ product: title, quantity: '1' }} />
+        </section>
+      )}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .product {
+    display: grid;
+    gap: var(--space-5) var(--space-6);
+    padding-block: var(--space-5) var(--space-section);
+  }
+
+  .product > :global(img) {
+    display: block;
+    width: 100%;
+    border-radius: var(--radius);
+  }
+
+  .text {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+  }
+
+  .price {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 600;
+  }
+
+  ul {
+    padding-left: 1.2em;
+  }
+
+  .buy {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-line);
+  }
+
+  @media (--wide) {
+    .product {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .product > :global(img) {
+      position: sticky;
+      top: var(--space-4);
+    }
+  }
+</style>

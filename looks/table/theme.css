@@ -1,0 +1,85 @@
+/*
+ * The site's look. Colors, type, spacing, corners and breakpoints are set here and
+ * nowhere else; components only ever use these names. Write colors as #rrggbb: the
+ * tests read them and check that every text and background pair is readable.
+ */
+
+@font-face {
+  font-family: 'Karla';
+  src: url('./fonts/karla.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Young Serif';
+  src: url('./fonts/young-serif.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Page */
+  --color-bg: #ffffff;
+  --color-surface: #f5edf2;
+  --color-text: #2a1023;
+  --color-muted: #6b5264;
+  --color-line: #e0d0da;
+
+  /* Links, and the outline round whatever has keyboard focus */
+  --color-accent: #7d1f63;
+  --color-focus: #7d1f63;
+
+  /* The main button */
+  --color-action: #e8c23a;
+  --color-action-hover: #f3d566;
+  --color-on-action: #2a1023;
+
+  /* Strong bands: the call to action and the footer */
+  --color-band: #3b1232;
+  --color-on-band: #ffffff;
+  --color-band-muted: #dcc3d5;
+
+  /* Form messages */
+  --color-danger: #a3211f;
+  --color-success: #1a603b;
+
+  /* Type */
+  --font-body: 'Karla', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-display: 'Young Serif', Georgia, 'Times New Roman', serif;
+  --font-ui: var(--font-body);
+  --display-weight: 400;
+  --display-stretch: 100%;
+  --display-tracking: -0.015em;
+  --display-leading: 1.08;
+  --body-leading: 1.6;
+
+  /* Sizes grow with the screen, between a phone's and a laptop's */
+  --text-s: 0.9rem;
+  --text-m: 1.1rem;
+  --text-l: clamp(1.15rem, 1.1rem + 0.3vw, 1.3rem);
+  --text-xl: clamp(1.35rem, 1.25rem + 0.5vw, 1.6rem);
+  --text-2xl: clamp(1.75rem, 1.5rem + 1.2vw, 2.4rem);
+  --text-3xl: clamp(2.4rem, 1.8rem + 2.8vw, 4.1rem);
+
+  /* Space */
+  --space-1: 0.5rem;
+  --space-2: 0.75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --space-section: clamp(3rem, 2rem + 4vw, 5.5rem);
+
+  /* Shape */
+  --radius: 2px;
+  --radius-button: 999px;
+  --wrap: 68rem;
+  --measure: 42rem;
+}
+
+/* Breakpoints: `@media (--wide)` works in any component. */
+@custom-media --wide (min-width: 48rem);
+@custom-media --narrow (max-width: 47.99rem);

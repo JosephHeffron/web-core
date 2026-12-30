@@ -1,0 +1,23 @@
+[
+  {
+    "id": "when",
+    "order": 1,
+    "question": "When can I use it?",
+    "answer": "We are letting teams in a few at a time. Join the list and we will write when it is your turn.",
+    "sample": true
+  },
+  {
+    "id": "phones",
+    "order": 2,
+    "question": "Does everyone need the app?",
+    "answer": "No. The calendar opens in any browser, and reminders can come by text message.",
+    "sample": true
+  },
+  {
+    "id": "leave",
+    "order": 3,
+    "question": "Can I take my data with me?",
+    "answer": "Yes. You can download every shift as a spreadsheet at any time.",
+    "sample": true
+  }
+]

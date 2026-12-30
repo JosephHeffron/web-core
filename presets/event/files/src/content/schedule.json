@@ -1,0 +1,58 @@
+[
+  {
+    "id": "doors",
+    "order": 1,
+    "time": "9:00",
+    "title": "Doors and coffee",
+    "sample": true
+  },
+  {
+    "id": "opening",
+    "order": 2,
+    "time": "9:45",
+    "title": "Why bother making it yourself?",
+    "who": "Imani Brook",
+    "text": "An opening argument for slow work.",
+    "sample": true
+  },
+  {
+    "id": "glaze",
+    "order": 3,
+    "time": "10:30",
+    "title": "What a kiln teaches about patience",
+    "who": "Tomas Vale",
+    "sample": true
+  },
+  {
+    "id": "lunch",
+    "order": 4,
+    "time": "12:30",
+    "title": "A long lunch",
+    "text": "Included in every ticket. Tell us what you do not eat.",
+    "sample": true
+  },
+  {
+    "id": "workshops",
+    "order": 5,
+    "time": "2:00",
+    "title": "Workshops",
+    "text": "Bind a small book, or sharpen every knife you own.",
+    "sample": true
+  },
+  {
+    "id": "repair",
+    "order": 6,
+    "time": "4:00",
+    "title": "Mending in public",
+    "who": "Ruth Okafor",
+    "text": "A live repair, with questions.",
+    "sample": true
+  },
+  {
+    "id": "close",
+    "order": 7,
+    "time": "5:30",
+    "title": "Last words and a drink",
+    "sample": true
+  }
+]

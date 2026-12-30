@@ -1,0 +1,23 @@
+[
+  {
+    "id": "refund",
+    "order": 1,
+    "question": "Can I get my money back?",
+    "answer": "Yes, until two weeks before. After that you can pass your ticket to somebody else.",
+    "sample": true
+  },
+  {
+    "id": "food",
+    "order": 2,
+    "question": "What is for lunch?",
+    "answer": "Soup, bread and salads, with a vegan choice of everything. Tell us about allergies when you register.",
+    "sample": true
+  },
+  {
+    "id": "children",
+    "order": 3,
+    "question": "Can I bring my children?",
+    "answer": "Children over ten are welcome at the talks. The workshops use sharp tools and are for adults.",
+    "sample": true
+  }
+]

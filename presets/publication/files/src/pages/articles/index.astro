@@ -1,0 +1,36 @@
+---
+import ArticleList from '../../components/ArticleList.astro'
+import PageHeader from '../../components/PageHeader.astro'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { getArticles, toItems } from '../../lib/articles.ts'
+import { site } from '../../lib/site.ts'
+
+// A plain list by year stays quick to load and to scan with hundreds of articles.
+const years = Object.groupBy(await toItems(await getArticles()), (a) => a.date.getUTCFullYear())
+const newestFirst = Object.entries(years).reverse()
+---
+
+<BaseLayout title="Articles" description={`Everything published in ${site.name}, newest first.`}>
+  <PageHeader title="Articles" text="Everything we have published, newest first." />
+  <div class="wrap body">
+    {newestFirst.map(([year, items]) => (
+      <section>
+        <h2>{year}</h2>
+        <ArticleList items={items!} />
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .body {
+    display: grid;
+    gap: var(--space-6);
+    padding-bottom: var(--space-section);
+  }
+
+  section {
+    display: grid;
+    gap: var(--space-3);
+  }
+</style>

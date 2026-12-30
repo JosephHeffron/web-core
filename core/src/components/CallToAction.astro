@@ -1,0 +1,64 @@
+---
+import { site } from '../lib/site.ts'
+import Button from './Button.astro'
+import ContactLinks from './ContactLinks.astro'
+
+interface Props {
+  title: string
+  text?: string
+}
+const { title, text } = Astro.props
+---
+
+<section class="cta">
+  <div class="wrap cta__inner">
+    <div>
+      <h2>{title}</h2>
+      {text && <p>{text}</p>}
+    </div>
+    <div class="cta__act">
+      <Button href={site.cta.href}>{site.cta.label}</Button>
+      <ContactLinks lead="Or reach us at" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    padding-block: var(--space-6);
+    background: var(--color-surface);
+  }
+
+  .cta__inner {
+    display: grid;
+    gap: var(--space-4) var(--space-6);
+    align-items: center;
+  }
+
+  h2 {
+    max-width: 24ch;
+  }
+
+  .cta p {
+    margin-top: var(--space-1);
+    color: var(--color-muted);
+  }
+
+  /* Two tinted bands in a row would read as one. */
+  :global(.section--surface) + .cta {
+    background: var(--color-bg);
+  }
+
+  .cta__act {
+    display: grid;
+    gap: var(--space-1);
+    justify-items: start;
+    font-size: var(--text-s);
+  }
+
+  @media (--wide) {
+    .cta__inner {
+      grid-template-columns: 1fr auto;
+    }
+  }
+</style>

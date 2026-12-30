@@ -1,0 +1,223 @@
+---
+import { getForm, type FormId } from '../lib/forms.ts'
+import { maxLengthOf, type Values } from '../lib/validate.ts'
+import { TRAP } from '../server/submit.ts'
+import Button from './Button.astro'
+import ContactLinks from './ContactLinks.astro'
+
+interface Props {
+  /** A form in src/forms.ts. */
+  id: FormId
+  values?: Values
+  errors?: Values
+}
+const { id, values = {}, errors = {} } = Astro.props
+const form = await getForm(id)
+if (!form) throw new Error(`There is no form "${id}" in src/forms.ts`)
+---
+
+<form
+  class="form"
+  method="post"
+  action="/form-result/"
+  data-fields={JSON.stringify(form.fields)}
+  data-form
+>
+  {import.meta.env.DEV && (
+    <p class="form__demo">Local demo: messages are checked but not delivered.</p>
+  )}
+  <input type="hidden" name="form" value={id} />
+  <div class="form__trap" aria-hidden="true">
+    <label for={`${id}-${TRAP}`}>Leave this empty</label>
+    <input id={`${id}-${TRAP}`} name={TRAP} tabindex="-1" autocomplete="off" />
+  </div>
+  <div class="form__fields">
+    {form.fields.map((field) => {
+      const error = errors[field.name]
+      const key = `${id}-${field.name}`
+      const described = [field.hint && `${key}-hint`, `${key}-error`].filter(Boolean).join(' ')
+      const common = {
+        id: key,
+        name: field.name,
+        required: field.required,
+        autocomplete: field.autocomplete as 'on' | undefined,
+        'aria-describedby': described,
+        'aria-invalid': error ? ('true' as const) : undefined,
+      }
+      return (
+        <div class:list={['field', field.half && 'field--half']}>
+          <label for={key}>
+            {field.label}
+            {!field.required && <span class="field__optional"> (optional)</span>}
+          </label>
+          {field.hint && (
+            <p class="field__hint" id={`${key}-hint`}>
+              {field.hint}
+            </p>
+          )}
+          {field.type === 'textarea' ? (
+            <textarea
+              {...common}
+              rows="4"
+              maxlength={maxLengthOf(field)}
+              set:text={values[field.name]}
+            />
+          ) : field.type === 'select' ? (
+            <select {...common}>
+              <option value="">Choose one</option>
+              {field.options?.map((o) => (
+                <option selected={values[field.name] === o}>{o}</option>
+              ))}
+            </select>
+          ) : (
+            <input
+              {...common}
+              type={field.type}
+              inputmode={field.inputmode}
+              maxlength={maxLengthOf(field)}
+              value={values[field.name]}
+            />
+          )}
+          <p class="field__error" id={`${key}-error`} data-error={field.name}>
+            {error}
+          </p>
+        </div>
+      )
+    })}
+  </div>
+  <div class="form__end">
+    <Button type="submit">{form.submit}</Button>
+    <div class="form__status" role="status" tabindex="-1" data-status></div>
+    <div class="form__direct">
+      <ContactLinks lead="Prefer to talk?" />
+    </div>
+  </div>
+  <template data-fallback>
+    <ContactLinks />
+  </template>
+</form>
+
+<script>
+  import '../scripts/forms.ts'
+</script>
+
+<style>
+  .form__demo {
+    margin-bottom: var(--space-3);
+    padding: var(--space-1) var(--space-2);
+    border: 1px dashed currentColor;
+    border-radius: var(--radius);
+    font-size: var(--text-s);
+  }
+
+  /* Off the screen rather than display: none, which some scripts look for. */
+  .form__trap {
+    position: absolute;
+    left: -100vw;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .form {
+    position: relative;
+    overflow: clip;
+    overflow-clip-margin: 8px;
+  }
+
+  .form__fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .field {
+    grid-column: 1 / -1;
+  }
+
+  @media (--wide) {
+    .field--half {
+      grid-column: span 1;
+    }
+  }
+
+  label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-family: var(--font-ui);
+    font-weight: 600;
+  }
+
+  .field__optional,
+  .field__hint {
+    color: var(--color-muted);
+    font-size: var(--text-s);
+    font-weight: 400;
+  }
+
+  .field__hint {
+    margin-bottom: 0.3rem;
+  }
+
+  .field__error {
+    color: var(--color-danger);
+    font-size: var(--text-s);
+  }
+
+  .field__error:empty {
+    display: none;
+  }
+
+  input,
+  select,
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--color-muted);
+    border-radius: var(--radius);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-ui);
+    /* Under 16px, iPhones zoom the page in when a field is tapped. */
+    font-size: max(16px, 1em);
+  }
+
+  [aria-invalid='true'] {
+    border: 2px solid var(--color-danger);
+  }
+
+  .form__end {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+
+  .form__status:empty {
+    display: none;
+  }
+
+  .form__status {
+    padding: var(--space-3);
+    border: 2px solid var(--color-line);
+    border-radius: var(--radius);
+  }
+
+  .form__status[data-state='sent'] {
+    border-color: var(--color-success);
+  }
+
+  .form__status:is([data-state='error'], [data-state='invalid']) {
+    border-color: var(--color-danger);
+  }
+
+  .form__status :global(strong) {
+    display: block;
+  }
+
+  .form__direct {
+    color: var(--color-muted);
+    font-size: var(--text-s);
+  }
+</style>

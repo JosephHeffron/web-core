@@ -1,0 +1,79 @@
+/*
+ * The site's look. Colors, type, spacing, corners and breakpoints are set here and
+ * nowhere else; components only ever use these names. Write colors as #rrggbb: the
+ * tests read them and check that every text and background pair is readable.
+ */
+
+@font-face {
+  font-family: 'Archivo';
+  src: url('./fonts/archivo.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Page */
+  --color-bg: #ffffff;
+  --color-surface: #edf2f1;
+  --color-text: #14211f;
+  --color-muted: #4c5b58;
+  --color-line: #c9d4d1;
+
+  /* Links, and the outline round whatever has keyboard focus */
+  --color-accent: #0a5a63;
+  --color-focus: #0a5a63;
+
+  /* The main button */
+  --color-action: #ffc72e;
+  --color-action-hover: #ffd763;
+  --color-on-action: #14211f;
+
+  /* Strong bands: the top of the home page and the footer */
+  --color-band: #0e3b40;
+  --color-on-band: #ffffff;
+  --color-band-muted: #c3d6d5;
+
+  /* Form messages */
+  --color-danger: #a8231b;
+  --color-success: #17603a;
+
+  /* Type */
+  --font-body: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-display: var(--font-body);
+  --font-ui: var(--font-body);
+  --display-weight: 800;
+  --display-stretch: 116%;
+  --display-tracking: -0.025em;
+  --display-leading: 1.02;
+  --body-leading: 1.55;
+
+  /* Sizes grow with the screen, between a phone's and a laptop's */
+  --text-s: 0.925rem;
+  --text-m: 1.0625rem;
+  --text-l: clamp(1.15rem, 1.1rem + 0.25vw, 1.3rem);
+  --text-xl: clamp(1.3rem, 1.2rem + 0.5vw, 1.6rem);
+  --text-2xl: clamp(1.8rem, 1.5rem + 1.5vw, 2.6rem);
+  --text-3xl: clamp(2.2rem, 1.5rem + 3vw, 4rem);
+
+  /* Space */
+  --space-1: 0.5rem;
+  --space-2: 0.75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3.5rem;
+  --space-section: clamp(2.5rem, 1.5rem + 4.5vw, 5.5rem);
+
+  /* Shape */
+  --radius: 3px;
+  --radius-button: 3px;
+  --wrap: 74rem;
+  --measure: 42rem;
+}
+
+/* Breakpoints: `@media (--wide)` works in any component. */
+@custom-media --wide (min-width: 48rem);
+@custom-media --narrow (max-width: 47.99rem);

@@ -1,0 +1,198 @@
+---
+import { isCurrent, site } from '../lib/site.ts'
+import Brand from './Brand.astro'
+import Button from './Button.astro'
+
+const { pathname } = Astro.url
+const kind = site.layout.header
+---
+
+<header class:list={['header', `header--${kind}`]}>
+  <div class="wrap header__inner">
+    <div class="header__brand">
+      <Brand />
+    </div>
+    <button class="header__toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      Menu
+    </button>
+    <nav id="site-nav" aria-label="Main">
+      <ul role="list">
+        {site.nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isCurrent(item.href, pathname) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      {!isCurrent(site.cta.href, pathname) && (
+        <Button href={site.cta.href} class="header__cta">
+          {site.cta.label}
+        </Button>
+      )}
+    </nav>
+  </div>
+</header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.header__toggle')!
+  const header = button.closest('header')!
+  const set = (open: boolean) => button.setAttribute('aria-expanded', String(open))
+  const isOpen = () => button.getAttribute('aria-expanded') === 'true'
+
+  button.addEventListener('click', () => set(!isOpen()))
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !isOpen()) return
+    set(false)
+    button.focus()
+  })
+  document.addEventListener('click', (event) => {
+    if (!header.contains(event.target as Node)) set(false)
+  })
+  header.addEventListener('focusout', (event) => {
+    if (event.relatedTarget && !header.contains(event.relatedTarget as Node)) set(false)
+  })
+</script>
+
+<style>
+  .header {
+    position: relative;
+    z-index: 20;
+    border-bottom: 1px solid var(--color-line);
+    background: var(--color-bg);
+    font-family: var(--font-ui);
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    min-height: 4.5rem;
+    padding-block: var(--space-2);
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-4);
+  }
+
+  li a {
+    display: block;
+    padding-block: 0.6rem;
+    color: inherit;
+    font-weight: 550;
+    text-decoration: none;
+  }
+
+  li a:hover,
+  li a[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.4em;
+  }
+
+  li a[aria-current] {
+    color: var(--color-accent);
+  }
+
+  .header__toggle {
+    display: none;
+    min-height: 2.75rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--color-muted);
+    border-radius: var(--radius-button);
+    background: transparent;
+    color: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .header__toggle::after {
+    content: '';
+    display: inline-block;
+    width: 0.45em;
+    height: 0.45em;
+    margin: 0 0 0.2em 0.6em;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    rotate: 45deg;
+  }
+
+  .header__toggle[aria-expanded='true']::after {
+    margin-bottom: -0.05em;
+    rotate: 225deg;
+  }
+
+  @media (--wide) {
+    .header--masthead .header__inner {
+      flex-direction: column;
+      gap: var(--space-2);
+      padding-block: var(--space-5) var(--space-2);
+      text-align: center;
+    }
+
+    .header--masthead .header__brand :global(.brand) {
+      font-size: var(--text-3xl);
+    }
+
+    .header--masthead :global(.header__cta) {
+      display: none;
+    }
+  }
+
+  @media (--narrow) {
+    /* Without JavaScript the menu is simply always open, under the name. */
+    .header__inner {
+      flex-wrap: wrap;
+    }
+
+    nav {
+      flex-basis: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-3);
+      padding-bottom: var(--space-3);
+    }
+
+    ul {
+      display: grid;
+    }
+
+    li {
+      border-top: 1px solid var(--color-line);
+    }
+
+    li a {
+      padding-block: 0.8rem;
+    }
+  }
+
+  @media (--narrow) and (scripting: enabled) {
+    .header__toggle {
+      display: block;
+    }
+
+    .header__toggle[aria-expanded='false'] + nav {
+      display: none;
+    }
+
+    nav {
+      position: absolute;
+      inset: 100% 0 auto;
+      max-height: calc(100dvh - 4.5rem);
+      padding: 0 1.25rem 1.25rem;
+      overflow-y: auto;
+      border-bottom: 1px solid var(--color-line);
+      background: var(--color-bg);
+      box-shadow: 0 1rem 1.5rem rgb(0 0 0 / 0.12);
+    }
+  }
+</style>

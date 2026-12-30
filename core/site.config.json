@@ -1,0 +1,25 @@
+{
+  "name": "My Site",
+  "url": "https://my-site.example.com",
+  "tagline": "One plain sentence that says what this is and who it is for.",
+  "description": "A one or two sentence summary, shown in search results and link previews.",
+  "lang": "en",
+  "logo": null,
+  "contact": {
+    "phone": "(555) 555-0100",
+    "email": "hello@example.com",
+    "address": null,
+    "hours": []
+  },
+  "cta": { "label": "Get in touch", "href": "/contact/" },
+  "nav": [
+    { "label": "Home", "href": "/" },
+    { "label": "About", "href": "/about/" },
+    { "label": "Contact", "href": "/contact/" }
+  ],
+  "footerNav": [{ "label": "Privacy", "href": "/privacy/" }],
+  "social": [],
+  "businessType": null,
+  "areaServed": null,
+  "layout": { "header": "bar", "mobileActions": false }
+}

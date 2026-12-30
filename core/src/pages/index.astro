@@ -1,0 +1,32 @@
+---
+import Button from '../components/Button.astro'
+import CallToAction from '../components/CallToAction.astro'
+import Hero from '../components/Hero.astro'
+import ServiceList from '../components/ServiceList.astro'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { site } from '../lib/site.ts'
+
+const steps = [
+  { title: 'Name it', text: 'Edit site.config.json. Every page follows.' },
+  { title: 'Style it', text: 'Edit src/theme/theme.css. No component needs to change.' },
+  { title: 'Fill it', text: 'Replace this page and the files in src/content/pages.' },
+]
+---
+
+<BaseLayout description={site.description}>
+  <Hero title={site.name} text={site.tagline}>
+    <Button href={site.cta.href}>{site.cta.label}</Button>
+    <Button href="/about/" kind="quiet">
+      About us
+    </Button>
+  </Hero>
+  <section class="section section--surface" data-sample>
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Start here</h2>
+      </div>
+      <ServiceList items={steps} />
+    </div>
+  </section>
+  <CallToAction title="Say what a visitor should do next" />
+</BaseLayout>

@@ -1,0 +1,18 @@
+---
+import ContactLinks from '../components/ContactLinks.astro'
+import PageHeader from '../components/PageHeader.astro'
+import BaseLayout from '../layouts/BaseLayout.astro'
+---
+
+<BaseLayout title="Something went wrong" description="The page could not be shown." noindex>
+  <PageHeader title="Something went wrong" text="It is our fault, not yours. Please try again." />
+  <div class="wrap body">
+    <ContactLinks lead="If it keeps happening, tell us:" />
+  </div>
+</BaseLayout>
+
+<style>
+  .body {
+    padding-bottom: var(--space-section);
+  }
+</style>

@@ -1,0 +1,31 @@
+---
+import PageHeader from '../components/PageHeader.astro'
+import QuoteCard from '../components/QuoteCard.astro'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { site } from '../lib/site.ts'
+---
+
+<BaseLayout
+  title="Get a quote"
+  description={`Ask ${site.name} for a price. It takes about a minute.`}
+>
+  <div class="section--surface">
+    <PageHeader
+      title="Get a quote"
+      text="Tell us what needs doing and where. We will call you back."
+    />
+    <div class="wrap body">
+      <QuoteCard title="Your job" />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .body {
+    padding-bottom: var(--space-section);
+  }
+
+  .body > :global(*) {
+    max-width: var(--measure);
+  }
+</style>

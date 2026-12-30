@@ -1,0 +1,35 @@
+---
+// A page of text: title, introduction, then whatever is inside.
+import CallToAction from '../components/CallToAction.astro'
+import PageHeader from '../components/PageHeader.astro'
+import BaseLayout from './BaseLayout.astro'
+
+interface Props {
+  title: string
+  description: string
+  intro?: string
+  noindex?: boolean
+  /** The heading of a call to action at the end. */
+  cta?: string
+}
+const { title, description, intro, noindex, cta } = Astro.props
+---
+
+<BaseLayout title={title} description={description} noindex={noindex}>
+  <PageHeader title={title} text={intro} />
+  <div class="wrap body prose">
+    <slot />
+  </div>
+  {cta && <CallToAction title={cta} />}
+</BaseLayout>
+
+<style>
+  .body {
+    max-width: none;
+    padding-bottom: var(--space-section);
+  }
+
+  .body > :global(*) {
+    max-width: var(--measure);
+  }
+</style>

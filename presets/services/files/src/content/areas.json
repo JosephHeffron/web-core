@@ -1,0 +1,25 @@
+[
+  {
+    "id": "northfield",
+    "name": "Northfield",
+    "note": "Our workshop is here",
+    "sample": true
+  },
+  { "id": "easton-park", "name": "Easton Park", "sample": true },
+  { "id": "millbrook", "name": "Millbrook", "sample": true },
+  { "id": "harlan-heights", "name": "Harlan Heights", "sample": true },
+  {
+    "id": "cedar-landing",
+    "name": "Cedar Landing",
+    "note": "Tuesdays and Thursdays",
+    "sample": true
+  },
+  { "id": "west-ferry", "name": "West Ferry", "sample": true },
+  { "id": "orchard-hill", "name": "Orchard Hill", "sample": true },
+  {
+    "id": "stony-point",
+    "name": "Stony Point",
+    "note": "Larger jobs only",
+    "sample": true
+  }
+]

@@ -1,0 +1,26 @@
+---
+import PageHeader from '../../components/PageHeader.astro'
+import ServiceList from '../../components/ServiceList.astro'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { getTopics } from '../../lib/articles.ts'
+import { site } from '../../lib/site.ts'
+
+const topics = (await getTopics()).map(({ topic }) => ({
+  title: topic.data.title,
+  text: topic.data.description,
+  href: `/topics/${topic.id}/`,
+}))
+---
+
+<BaseLayout title="Topics" description={`What ${site.name} writes about.`}>
+  <PageHeader title="Topics" text="What we write about." />
+  <div class="wrap body">
+    <ServiceList items={topics} look="rows" level={2} />
+  </div>
+</BaseLayout>
+
+<style>
+  .body {
+    padding-bottom: var(--space-section);
+  }
+</style>

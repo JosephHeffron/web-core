@@ -1,0 +1,16 @@
+# Build from the site's folder: podman build -f deploy/Containerfile -t my-site .
+FROM docker.io/library/node:22-alpine AS build
+WORKDIR /site
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY . .
+RUN npm run build
+
+FROM docker.io/library/node:22-alpine
+WORKDIR /site
+ENV NODE_ENV=production HOST=0.0.0.0 PORT=4321
+# Nothing else: the build holds the server's own copy of every package it uses.
+COPY --from=build /site/dist ./dist
+USER node
+EXPOSE 4321
+CMD ["node", "dist/server/entry.mjs"]

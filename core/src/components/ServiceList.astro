@@ -1,0 +1,87 @@
+---
+interface Props {
+  items: { title: string; text: string; href?: string }[]
+  /** "rows": a ruled list, one per line. "cards": a grid of boxes. */
+  look?: 'rows' | 'cards'
+  /** The heading level that fits the page: 2 straight after the page title, else 3. */
+  level?: 2 | 3
+}
+const { items, look = 'cards', level = 3 } = Astro.props
+const Heading = `h${level}` as 'h2' | 'h3'
+---
+
+<ul role="list" class:list={['services', `services--${look}`]}>
+  {items.map((item) => (
+    <li>
+      <Heading class="services__title">
+        {item.href ? <a href={item.href}>{item.title}</a> : item.title}
+      </Heading>
+      <p>{item.text}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  li {
+    position: relative;
+  }
+
+  .services__title {
+    font-size: var(--text-xl);
+  }
+
+  .services__title a {
+    color: inherit;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 2px;
+  }
+
+  /* The whole item can be pressed, with one link for keyboards and screen readers. */
+  .services__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .services p {
+    color: var(--color-muted);
+  }
+
+  .services--cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+    gap: var(--space-3);
+  }
+
+  .services--cards li {
+    display: grid;
+    gap: var(--space-1);
+    align-content: start;
+    padding: var(--space-4);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background: var(--color-bg);
+  }
+
+  .services--rows li {
+    display: grid;
+    gap: var(--space-1) var(--space-5);
+    padding-block: var(--space-4);
+    border-top: 2px solid var(--color-text);
+  }
+
+  .services--rows li:last-child {
+    border-bottom: 2px solid var(--color-text);
+  }
+
+  .services--rows li:has(a):hover {
+    background: var(--color-surface);
+  }
+
+  @media (--wide) {
+    .services--rows li {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      align-items: baseline;
+    }
+  }
+</style>

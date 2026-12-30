@@ -1,0 +1,24 @@
+{
+  "slug": "northline",
+  "preset": "services",
+  "host": "node",
+  "site": {
+    "name": "Northline Fencing",
+    "url": "https://northline.example.com",
+    "tagline": "Fences put up straight and kept that way",
+    "description": "New fences and fence repairs for homes around Northfield. Send a photo and get a price.",
+    "contact": {
+      "phone": "(555) 555-0142",
+      "email": "hello@northline.example.com",
+      "address": { "city": "Northfield", "region": "OH" },
+      "hours": ["Monday to Friday, 8 to 5"]
+    },
+    "areaServed": "Northfield and Easton Park"
+  },
+  "theme": {
+    "band": "#3a1f14",
+    "band-muted": "#e2cfc4",
+    "accent": "#8a3b12",
+    "focus": "#8a3b12"
+  }
+}

@@ -1,0 +1,44 @@
+---
+// Calling and the main action, always in reach on a phone. Switched on by
+// `layout.mobileActions` in site.config.json.
+import { isCurrent, phoneHref, site } from '../lib/site.ts'
+import Button from './Button.astro'
+
+const onActionPage = isCurrent(site.cta.href, Astro.url.pathname)
+---
+
+{!onActionPage && (
+  <div class="mobile-actions" role="region" aria-label="Quick actions">
+    {phoneHref && (
+      <Button href={phoneHref} kind="quiet">
+        Call us
+      </Button>
+    )}
+    <Button href={site.cta.href}>{site.cta.label}</Button>
+  </div>
+)}
+
+<style>
+  /* Sticky, not fixed: it keeps its own space, so it never hides the end of the page. */
+  .mobile-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    display: flex;
+    gap: var(--space-2);
+    padding: 0.6rem 1.25rem calc(0.6rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--color-line);
+    background: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  .mobile-actions > :global(*) {
+    flex: 1;
+  }
+
+  @media (--wide) {
+    .mobile-actions {
+      display: none;
+    }
+  }
+</style>

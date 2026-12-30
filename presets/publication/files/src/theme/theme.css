@@ -1,0 +1,113 @@
+/*
+ * The site's look. Colors, type, spacing, corners and breakpoints are set here and
+ * nowhere else; components only ever use these names. Write colors as #rrggbb: the
+ * tests read them and check that every text and background pair is readable.
+ */
+
+@font-face {
+  font-family: 'Newsreader';
+  src: url('./fonts/newsreader.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  src: url('./fonts/newsreader-italic.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  src: url('./fonts/schibsted-grotesk.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Page */
+  --color-bg: #fbfcfa;
+  --color-surface: #e9eeea;
+  --color-text: #171b22;
+  --color-muted: #545c66;
+  --color-line: #cdd5d0;
+
+  /* Links, and the outline round whatever has keyboard focus */
+  --color-accent: #2b37c4;
+  --color-focus: #2b37c4;
+
+  /* The main button */
+  --color-action: #171b22;
+  --color-action-hover: #2b37c4;
+  --color-on-action: #fbfcfa;
+
+  /* Strong bands: the footer */
+  --color-band: #171b22;
+  --color-on-band: #fbfcfa;
+  --color-band-muted: #b7bfc4;
+
+  /* Form messages */
+  --color-danger: #a3211f;
+  --color-success: #1a603b;
+
+  /* Type */
+  --font-body: 'Newsreader', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --font-display: var(--font-body);
+  --font-ui: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --display-weight: 500;
+  --display-stretch: 100%;
+  --display-tracking: -0.022em;
+  --display-leading: 1.06;
+  --body-leading: 1.62;
+
+  /* Sizes grow with the screen, between a phone's and a laptop's */
+  --text-s: 0.9rem;
+  --text-m: clamp(1.17rem, 1.12rem + 0.2vw, 1.27rem);
+  --text-l: clamp(1.27rem, 1.2rem + 0.35vw, 1.45rem);
+  --text-xl: clamp(1.45rem, 1.35rem + 0.5vw, 1.75rem);
+  --text-2xl: clamp(2rem, 1.7rem + 1.5vw, 2.9rem);
+  --text-3xl: clamp(2.4rem, 1.8rem + 2.8vw, 4.1rem);
+
+  /* Space */
+  --space-1: 0.5rem;
+  --space-2: 0.75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.25rem;
+  --space-6: 3.5rem;
+  --space-section: clamp(3rem, 2rem + 4vw, 5.5rem);
+
+  /* Shape */
+  --radius: 0px;
+  --radius-button: 999px;
+  --wrap: 72rem;
+  --measure: 38rem;
+}
+
+/* Breakpoints: `@media (--wide)` works in any component. */
+@custom-media --wide (min-width: 48rem);
+@custom-media --narrow (max-width: 47.99rem);
+
+/* Delete this block for a site that is always light. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-bg: #14171d;
+    --color-surface: #1e232b;
+    --color-text: #e8ebe8;
+    --color-muted: #a8b0b6;
+    --color-line: #3a424c;
+    --color-accent: #aab4ff;
+    --color-focus: #aab4ff;
+    --color-action: #e8ebe8;
+    --color-action-hover: #aab4ff;
+    --color-on-action: #14171d;
+    --color-band: #0c0e12;
+    --color-danger: #ffb0a8;
+    --color-success: #8bd4a9;
+  }
+}

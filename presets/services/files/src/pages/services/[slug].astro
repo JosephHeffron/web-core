@@ -1,0 +1,66 @@
+---
+import { getCollection, render } from 'astro:content'
+import PageHeader from '../../components/PageHeader.astro'
+import QuoteCard from '../../components/QuoteCard.astro'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { site } from '../../lib/site.ts'
+
+export async function getStaticPaths() {
+  const services = await getCollection('services')
+  return services.map((service) => ({ params: { slug: service.id }, props: { service } }))
+}
+
+const { service } = Astro.props
+const { title, summary, includes } = service.data
+const { Content } = await render(service)
+const schema = {
+  '@type': 'Service',
+  name: title,
+  description: summary,
+  provider: { '@type': site.businessType ?? 'Organization', name: site.name },
+  ...(site.areaServed && { areaServed: site.areaServed }),
+}
+---
+
+<BaseLayout title={title} description={summary} schema={schema}>
+  <PageHeader title={title} text={summary}>
+    <a slot="before" href="/services/">
+      All services
+    </a>
+  </PageHeader>
+  <div class="wrap body">
+    <div class="prose">
+      {includes.length > 0 && (
+        <>
+          <h2>What is included</h2>
+          <ul>
+            {includes.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </>
+      )}
+      <Content />
+    </div>
+    <QuoteCard title="Get a price for this" service={title} />
+  </div>
+</BaseLayout>
+
+<style>
+  .body {
+    display: grid;
+    gap: var(--space-6);
+    align-items: start;
+    padding-bottom: var(--space-section);
+  }
+
+  .body > :global(.quote) {
+    outline: 1px solid var(--color-line);
+  }
+
+  @media (--wide) {
+    .body {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    }
+  }
+</style>

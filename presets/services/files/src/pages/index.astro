@@ -1,0 +1,69 @@
+---
+import { getCollection } from 'astro:content'
+import AreaList from '../components/AreaList.astro'
+import Button from '../components/Button.astro'
+import CallToAction from '../components/CallToAction.astro'
+import Faq from '../components/Faq.astro'
+import Hero from '../components/Hero.astro'
+import QuoteCard from '../components/QuoteCard.astro'
+import ServiceList from '../components/ServiceList.astro'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { byOrder, toItem } from '../lib/services.ts'
+import { phoneHref, site } from '../lib/site.ts'
+
+const services = (await getCollection('services')).sort(byOrder)
+const faqs = (await getCollection('faqs')).map((f) => f.data).sort((a, b) => a.order - b.order)
+---
+
+<BaseLayout description={site.description}>
+  <Hero look="band" title={site.tagline} text={site.description}>
+    {phoneHref && (
+      <Button href={phoneHref} kind="quiet">
+        Call {site.contact.phone}
+      </Button>
+    )}
+    <QuoteCard slot="aside" />
+  </Hero>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What we repair</h2>
+        <a href="/services/">All services</a>
+      </div>
+      <ServiceList items={services.map(toItem)} look="rows" />
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Where we work</h2>
+        <a href="/areas/">Service areas</a>
+      </div>
+      <AreaList />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap questions">
+      <h2>Before you ask</h2>
+      <Faq items={faqs} />
+    </div>
+  </section>
+
+  <CallToAction title="Something broken? Send us the details." />
+</BaseLayout>
+
+<style>
+  .questions {
+    display: grid;
+    gap: var(--space-5) var(--space-6);
+  }
+
+  @media (--wide) {
+    .questions {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+  }
+</style>

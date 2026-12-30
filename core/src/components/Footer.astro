@@ -1,0 +1,105 @@
+---
+import { emailHref, phoneHref, site } from '../lib/site.ts'
+import Brand from './Brand.astro'
+
+const { phone, email, address, hours } = site.contact
+const year = new Date().getFullYear()
+const cityLine =
+  address &&
+  [address.city, [address.region, address.postalCode].filter(Boolean).join(' ')]
+    .filter(Boolean)
+    .join(', ')
+---
+
+<footer>
+  <div class="wrap footer__inner">
+    <div class="footer__about">
+      <Brand />
+      <p>{site.tagline}</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul role="list">
+        {[...site.nav, ...site.footerNav].map((item) => (
+          <li>
+            <a href={item.href}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <address>
+      {phoneHref && <a href={phoneHref}>{phone}</a>}
+      {emailHref && <a href={emailHref}>{email}</a>}
+      {address?.street && <span>{address.street}</span>}
+      {cityLine && <span>{cityLine}</span>}
+      {hours.map((line) => (
+        <span>{line}</span>
+      ))}
+      {site.social.map((item) => (
+        <a href={item.href}>{item.label}</a>
+      ))}
+    </address>
+    <p class="footer__legal">
+      © {year} {site.name}
+    </p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    --color-focus: currentColor;
+    padding-block: var(--space-6);
+    background: var(--color-band);
+    color: var(--color-on-band);
+    font-family: var(--font-ui);
+  }
+
+  .footer__inner {
+    display: grid;
+    gap: var(--space-5) var(--space-6);
+  }
+
+  @media (--wide) {
+    .footer__inner {
+      grid-template-columns: 1.4fr 1fr auto;
+    }
+
+    .footer__legal {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .footer__about p,
+  .footer__legal {
+    color: var(--color-band-muted);
+  }
+
+  .footer__about p {
+    max-width: 24rem;
+    margin-top: var(--space-2);
+  }
+
+  .footer__legal {
+    font-size: var(--text-s);
+  }
+
+  footer a {
+    color: inherit;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--space-4);
+  }
+
+  li a,
+  address > * {
+    display: block;
+    padding-block: 0.3rem;
+  }
+
+  address {
+    font-style: normal;
+    overflow-wrap: anywhere;
+  }
+</style>

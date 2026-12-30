@@ -1,0 +1,44 @@
+---
+interface Props {
+  kind?: 'info' | 'success' | 'error'
+  title?: string
+}
+const { kind = 'info', title } = Astro.props
+---
+
+<div class:list={['notice', `notice--${kind}`]}>
+  {title && <p class="notice__title">{title}</p>}
+  <slot />
+</div>
+
+<style>
+  .notice {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .notice--success {
+    border-color: var(--color-success);
+  }
+
+  .notice--error {
+    border-color: var(--color-danger);
+  }
+
+  .notice__title {
+    font-weight: 700;
+  }
+
+  .notice--success .notice__title {
+    color: var(--color-success);
+  }
+
+  .notice--error .notice__title {
+    color: var(--color-danger);
+  }
+</style>

@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content'
+import CallToAction from '../../components/CallToAction.astro'
+import PageHeader from '../../components/PageHeader.astro'
+import ServiceList from '../../components/ServiceList.astro'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { byOrder, toItem } from '../../lib/services.ts'
+import { site } from '../../lib/site.ts'
+
+const services = (await getCollection('services')).sort(byOrder)
+---
+
+<BaseLayout title="Services" description={`What ${site.name} does, and what each job includes.`}>
+  <PageHeader
+    title="Services"
+    text="Each page says what is included. The price comes before the work."
+  />
+  <div class="wrap body">
+    <ServiceList items={services.map(toItem)} look="rows" level={2} />
+  </div>
+  <CallToAction title="Not sure which you need? Describe it to us." />
+</BaseLayout>
+
+<style>
+  .body {
+    padding-bottom: var(--space-section);
+  }
+</style>

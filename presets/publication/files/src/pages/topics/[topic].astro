@@ -1,0 +1,29 @@
+---
+import ArticleList from '../../components/ArticleList.astro'
+import PageHeader from '../../components/PageHeader.astro'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { getTopics, toItems } from '../../lib/articles.ts'
+
+export async function getStaticPaths() {
+  return (await getTopics()).map((entry) => ({ params: { topic: entry.topic.id }, props: entry }))
+}
+
+const { topic, articles } = Astro.props
+---
+
+<BaseLayout title={topic.data.title} description={topic.data.description}>
+  <PageHeader title={topic.data.title} text={topic.data.description}>
+    <a slot="before" href="/topics/">
+      All topics
+    </a>
+  </PageHeader>
+  <div class="wrap body">
+    <ArticleList items={await toItems(articles)} level={2} />
+  </div>
+</BaseLayout>
+
+<style>
+  .body {
+    padding-bottom: var(--space-section);
+  }
+</style>

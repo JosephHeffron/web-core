@@ -1,0 +1,17 @@
+---
+// Something only the owner can supply. It is loud on the page on purpose, and
+// `npm run check:launch` fails while one is left.
+---
+
+<div class="todo" data-todo>
+  <strong>To supply:</strong> <slot />
+</div>
+
+<style>
+  .todo {
+    max-width: var(--measure);
+    padding: var(--space-2) var(--space-3);
+    border: 2px dashed currentColor;
+    border-radius: var(--radius);
+  }
+</style>

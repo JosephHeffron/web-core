@@ -1,0 +1,182 @@
+---
+import { getEntry, render } from 'astro:content'
+import { getImage, Image } from 'astro:assets'
+import ArticleList from '../../components/ArticleList.astro'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { getArticles, readingMinutes, toItems } from '../../lib/articles.ts'
+import { absoluteUrl, formatDate, site } from '../../lib/site.ts'
+
+export async function getStaticPaths() {
+  const articles = await getArticles()
+  return articles.map((article) => ({ params: { slug: article.id }, props: { article } }))
+}
+
+const { article } = Astro.props
+const { title, description, date, updated, author, cover, coverAlt = '' } = article.data
+const topic = await getEntry(article.data.topic)
+const { Content, headings } = await render(article)
+const sections = headings.filter((h) => h.depth === 2)
+
+const others = (await getArticles()).filter((a) => a.id !== article.id)
+const related = [
+  ...others.filter((a) => a.data.topic.id === topic.id),
+  ...others.filter((a) => a.data.topic.id !== topic.id),
+].slice(0, 3)
+
+const preview =
+  cover && (await getImage({ src: cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' }))
+const schema = {
+  '@type': 'Article',
+  headline: title,
+  description,
+  datePublished: date.toISOString().slice(0, 10),
+  dateModified: (updated ?? date).toISOString().slice(0, 10),
+  author: author
+    ? { '@type': 'Person', name: author }
+    : { '@type': 'Organization', name: site.name },
+  publisher: { '@type': 'Organization', name: site.name },
+  image: absoluteUrl(preview?.src ?? '/preview.png'),
+}
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  type="article"
+  published={date}
+  image={preview && { src: preview.src, alt: coverAlt }}
+  schema={schema}
+>
+  <article class="wrap">
+    <header>
+      <p>
+        <a href={`/topics/${topic.id}/`}>{topic.data.title}</a>
+      </p>
+      <h1>{title}</h1>
+      <p class="lede">{description}</p>
+      <p class="meta">
+        {author && <span>By {author}</span>}
+        <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+        {updated && <span>Updated {formatDate(updated)}</span>}
+        <span>{readingMinutes(article.body)} min read</span>
+      </p>
+    </header>
+    {cover && (
+      <Image
+        class="cover"
+        src={cover}
+        alt={coverAlt}
+        width={1600}
+        sizes="(min-width: 74rem) 70rem, 100vw"
+        priority
+      />
+    )}
+    <div class="columns">
+      {sections.length > 1 && (
+        <nav aria-label="In this article">
+          <p>In this article</p>
+          <ol role="list">
+            {sections.map((s) => (
+              <li>
+                <a href={`#${s.slug}`}>{s.text}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+      <div class="prose text">
+        <Content />
+      </div>
+    </div>
+  </article>
+  {related.length > 0 && (
+    <section class="section section--surface">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Read next</h2>
+        </div>
+        <ArticleList items={await toItems(related)} />
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  header {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: center;
+    padding-block: var(--space-6) var(--space-5);
+    text-align: center;
+  }
+
+  h1 {
+    max-width: 20ch;
+  }
+
+  header p:first-child,
+  .meta,
+  nav {
+    font-family: var(--font-ui);
+    font-size: var(--text-s);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 var(--space-3);
+    color: var(--color-muted);
+  }
+
+  .cover {
+    display: block;
+    width: 100%;
+    max-height: 34rem;
+    object-fit: cover;
+  }
+
+  .columns {
+    display: grid;
+    gap: var(--space-5);
+    padding-block: var(--space-6) var(--space-section);
+  }
+
+  .text {
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  nav {
+    padding-top: var(--space-2);
+    border-top: 2px solid var(--color-text);
+  }
+
+  nav p {
+    font-weight: 650;
+  }
+
+  nav a {
+    display: block;
+    padding-block: 0.35rem;
+    color: var(--color-muted);
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+  }
+
+  @media (min-width: 64rem) {
+    .columns:has(nav) {
+      grid-template-columns: 13rem minmax(0, var(--measure)) 13rem;
+      justify-content: space-between;
+    }
+
+    nav {
+      position: sticky;
+      top: var(--space-4);
+      align-self: start;
+    }
+  }
+</style>

@@ -1,0 +1,22 @@
+{
+  "description": "Local trade or home service: quote form first, services, service areas",
+  "config": {
+    "tagline": "Fences, decks and gates, repaired properly",
+    "description": "Fence, deck and gate repairs for homes in the Northfield area. Tell us what is broken and get a price before any work starts.",
+    "cta": { "label": "Get a quote", "href": "/quote/" },
+    "nav": [
+      { "label": "Services", "href": "/services/" },
+      { "label": "Areas", "href": "/areas/" },
+      { "label": "About", "href": "/about/" },
+      { "label": "Contact", "href": "/contact/" }
+    ],
+    "businessType": "HomeAndConstructionBusiness",
+    "areaServed": "Northfield and nearby towns",
+    "layout": { "header": "bar", "mobileActions": true }
+  },
+  "guide": [
+    "`src/content/services/*.md`: one file per service. It gets a page, a place in the lists and a choice in the quote form. `order` sorts them.",
+    "`src/content/areas.json`: the towns served. `src/content/faqs.json`: questions on the home page.",
+    "`src/pages/quote.astro` is the main action. The same form is in the home page hero and on each service."
+  ]
+}

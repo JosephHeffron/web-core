@@ -1,0 +1,27 @@
+---
+import AreaList from '../components/AreaList.astro'
+import CallToAction from '../components/CallToAction.astro'
+import PageHeader from '../components/PageHeader.astro'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { site } from '../lib/site.ts'
+---
+
+<BaseLayout title="Service areas" description={`The towns ${site.name} works in.`}>
+  <PageHeader
+    title="Service areas"
+    text={site.areaServed ? `We work in ${site.areaServed}.` : undefined}
+  />
+  <div class="wrap body">
+    <AreaList />
+  </div>
+  <CallToAction
+    title="Not on the list? Ask anyway."
+    text="We sometimes travel further for larger jobs."
+  />
+</BaseLayout>
+
+<style>
+  .body {
+    padding-bottom: var(--space-section);
+  }
+</style>

@@ -1,0 +1,24 @@
+{
+  "description": "Magazine, journal or blog: articles, topics, readable detail pages, RSS",
+  "config": {
+    "tagline": "Practical essays on doing ordinary things well",
+    "description": "An independent journal of short, practical essays about tools, habits and the outdoors.",
+    "cta": { "label": "Write to us", "href": "/contact/" },
+    "nav": [
+      { "label": "Articles", "href": "/articles/" },
+      { "label": "Topics", "href": "/topics/" },
+      { "label": "About", "href": "/about/" },
+      { "label": "Contact", "href": "/contact/" }
+    ],
+    "footerNav": [
+      { "label": "RSS feed", "href": "/feed.xml" },
+      { "label": "Privacy", "href": "/privacy/" }
+    ],
+    "layout": { "header": "masthead", "mobileActions": false }
+  },
+  "guide": [
+    "`src/content/articles/*.md`: one file per article, with its cover image beside it. `draft: true` keeps one out of the build; the newest one with `featured: true` leads the home page.",
+    "`src/content/topics/*.md`: one file per topic. An article names its topic by that file name.",
+    "`src/pages/feed.xml.ts`: the RSS feed. It and the lists follow from the articles."
+  ]
+}

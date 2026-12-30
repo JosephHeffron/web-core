@@ -1,0 +1,18 @@
+---
+// The phone number and email from site.config.json, as links.
+import { emailHref, phoneHref, site } from '../lib/site.ts'
+
+interface Props {
+  /** Words before the links, e.g. "Prefer to talk?" */
+  lead?: string
+}
+const { lead = 'You can reach us directly:' } = Astro.props
+const { phone, email } = site.contact
+---
+
+<p>
+  {lead}
+  {phoneHref && <a href={phoneHref}>{phone}</a>}
+  {phoneHref && emailHref && ' or '}
+  {emailHref && <a href={emailHref}>{email}</a>}
+</p>

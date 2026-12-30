@@ -1,0 +1,33 @@
+---
+interface Props {
+  title: string
+  text?: string
+}
+const { title, text } = Astro.props
+---
+
+<div class="page-header">
+  <div class="wrap">
+    <slot name="before" />
+    <h1>{title}</h1>
+    {text && <p class="lede">{text}</p>}
+    <slot />
+  </div>
+</div>
+
+<style>
+  .page-header {
+    padding-block: var(--space-section) var(--space-5);
+  }
+
+  .page-header .wrap {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+  }
+
+  h1 {
+    max-width: 22ch;
+    font-size: var(--text-2xl);
+  }
+</style>

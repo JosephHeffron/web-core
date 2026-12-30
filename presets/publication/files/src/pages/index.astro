@@ -1,0 +1,143 @@
+---
+import { Image } from 'astro:assets'
+import ArticleList from '../components/ArticleList.astro'
+import CallToAction from '../components/CallToAction.astro'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { getArticles, getTopics, toItems } from '../lib/articles.ts'
+import { formatDate, site } from '../lib/site.ts'
+
+const articles = await getArticles()
+const lead = articles.find((a) => a.data.featured) ?? articles[0]
+const rest = articles.filter((a) => a !== lead)
+const [leadItem] = lead ? await toItems([lead]) : []
+const topics = await getTopics()
+---
+
+<BaseLayout description={site.description}>
+  <h1 class="visually-hidden">
+    {site.name}: {site.tagline}
+  </h1>
+  {leadItem && (
+    <article class:list={['wrap', 'lead', leadItem.cover && 'lead--picture']}>
+      {leadItem.cover && (
+        <Image
+          src={leadItem.cover}
+          alt={leadItem.coverAlt ?? ''}
+          width={1200}
+          sizes="(min-width: 48rem) 42rem, 100vw"
+          priority
+        />
+      )}
+      <div class="lead__text">
+        <p class="lead__meta">
+          <span>{leadItem.topic}</span>{' '}
+          <time datetime={leadItem.date.toISOString().slice(0, 10)}>
+            {formatDate(leadItem.date)}
+          </time>
+        </p>
+        <h2>
+          <a href={leadItem.href}>{leadItem.title}</a>
+        </h2>
+        <p class="lede">{leadItem.text}</p>
+      </div>
+    </article>
+  )}
+
+  <section class="wrap section">
+    <div class="section-head">
+      <h2>Latest</h2>
+      <a href="/articles/">All articles</a>
+    </div>
+    <ArticleList items={await toItems(rest.slice(0, 6))} look="covers" />
+  </section>
+
+  <section class="section section--surface">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Topics</h2>
+      </div>
+      <ul role="list" class="topics">
+        {topics.map(({ topic, articles }) => (
+          <li>
+            <a href={`/topics/${topic.id}/`}>{topic.data.title}</a>
+            <span>{articles.length === 1 ? '1 article' : `${articles.length} articles`}</span>
+            <p>{topic.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CallToAction title="Have a story, or a correction?" />
+</BaseLayout>
+
+<style>
+  .lead {
+    display: grid;
+    gap: var(--space-4) var(--space-6);
+    padding-top: var(--space-5);
+  }
+
+  .lead img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  .lead__text {
+    display: grid;
+    gap: var(--space-3);
+    align-content: center;
+  }
+
+  .lead h2 {
+    font-size: var(--text-3xl);
+  }
+
+  .lead h2 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .lead h2 a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+
+  .lead__meta {
+    color: var(--color-muted);
+    font-family: var(--font-ui);
+    font-size: var(--text-s);
+  }
+
+  .lead__meta span {
+    margin-right: var(--space-2);
+    color: var(--color-accent);
+    font-weight: 650;
+  }
+
+  .topics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+    gap: var(--space-5);
+  }
+
+  .topics a {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+  }
+
+  .topics span {
+    margin-left: var(--space-1);
+    color: var(--color-muted);
+    font-family: var(--font-ui);
+    font-size: var(--text-s);
+  }
+
+  @media (--wide) {
+    .lead--picture {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    }
+  }
+</style>

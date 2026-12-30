@@ -1,0 +1,23 @@
+[
+  {
+    "id": "price",
+    "order": 1,
+    "question": "When will I know the price?",
+    "answer": "Before any work starts. Small repairs can often be priced from a photo; for larger ones we visit first.",
+    "sample": true
+  },
+  {
+    "id": "home",
+    "order": 2,
+    "question": "Do I need to be at home?",
+    "answer": "Only if we need to get through a locked gate. We will tell you when we are coming and when we have finished.",
+    "sample": true
+  },
+  {
+    "id": "materials",
+    "order": 3,
+    "question": "Can you match my existing wood?",
+    "answer": "Usually. New boards start out lighter and weather to match over a season or two. Staining evens it out sooner.",
+    "sample": true
+  }
+]

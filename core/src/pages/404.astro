@@ -1,0 +1,31 @@
+---
+import ContactLinks from '../components/ContactLinks.astro'
+import PageHeader from '../components/PageHeader.astro'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { site } from '../lib/site.ts'
+---
+
+<BaseLayout title="Page not found" description="There is no page at this address." noindex>
+  <PageHeader
+    title="Page not found"
+    text="The address may be mistyped, or the page may have moved."
+  />
+  <div class="wrap body prose">
+    <h2>Try one of these</h2>
+    <ul>
+      {site.nav.map((item) => (
+        <li>
+          <a href={item.href}>{item.label}</a>
+        </li>
+      ))}
+    </ul>
+    <ContactLinks lead="Still stuck? Reach us at" />
+  </div>
+</BaseLayout>
+
+<style>
+  .body {
+    max-width: none;
+    padding-bottom: var(--space-section);
+  }
+</style>

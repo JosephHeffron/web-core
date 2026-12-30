@@ -1,0 +1,24 @@
+---
+import { site } from '../lib/site.ts'
+---
+
+<a class="brand" href="/">
+  {site.logo ? <img {...site.logo} alt={site.name} /> : site.name}
+</a>
+
+<style>
+  .brand {
+    color: inherit;
+    font-family: var(--font-display);
+    font-size: var(--text-l);
+    font-weight: var(--display-weight);
+    font-stretch: var(--display-stretch);
+    letter-spacing: var(--display-tracking);
+    line-height: 1.15;
+    text-decoration: none;
+  }
+
+  img {
+    display: block;
+  }
+</style>

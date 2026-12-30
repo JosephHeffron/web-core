@@ -1,0 +1,6 @@
+{
+  "description": "Vercel. Adds one dependency.",
+  "dependencies": { "@astrojs/vercel": "12.0.3" },
+  "remove": ["deploy/Containerfile", "deploy/compose.yml", ".dockerignore", "scripts/caddy.mjs"],
+  "removeScripts": ["caddy"]
+}

@@ -1,0 +1,72 @@
+---
+// Receives every form. A script gets JSON; a browser without JavaScript gets this page.
+import { FORM_DELIVERY, FORM_WEBHOOK_SECRET, FORM_WEBHOOK_URL } from 'astro:env/server'
+import ContactLinks from '../components/ContactLinks.astro'
+import Form from '../components/Form.astro'
+import Notice from '../components/Notice.astro'
+import { getForm, type FormId } from '../lib/forms.ts'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { site } from '../lib/site.ts'
+import type { Values } from '../lib/validate.ts'
+import { submit, type FormResult } from '../server/submit.ts'
+
+export const prerender = false
+
+if (Astro.request.method !== 'POST') return Astro.redirect('/contact/')
+
+const raw: Values = {}
+let result: FormResult
+try {
+  for (const [key, value] of await Astro.request.formData())
+    if (typeof value === 'string') raw[key] = value
+  result = await submit({
+    id: raw.form ?? '',
+    form: await getForm(raw.form ?? ''),
+    raw,
+    address: Astro.clientAddress,
+    site: site.name,
+    env: {
+      FORM_DELIVERY: FORM_DELIVERY || (import.meta.env.DEV ? 'demo' : undefined),
+      FORM_WEBHOOK_URL,
+      FORM_WEBHOOK_SECRET,
+    },
+  })
+} catch (error) {
+  // An unreadable or oversized body.
+  console.error(`[form] could not read a post: ${error instanceof Error ? error.name : 'unknown'}`)
+  result = {
+    state: 'error',
+    status: 400,
+    title: 'Not sent',
+    text: 'The message could not be read. It may be too long.',
+    fallback: true,
+    errors: {},
+  }
+}
+
+Astro.response.headers.set('cache-control', 'no-store')
+if (Astro.request.headers.get('accept')?.includes('application/json'))
+  return Response.json(result, {
+    status: result.status,
+    headers: { 'cache-control': 'no-store' },
+  })
+Astro.response.status = result.status
+---
+
+<BaseLayout title={result.title} description="The result of the form you sent." noindex>
+  <div class="wrap section prose">
+    <h1>{result.title}</h1>
+    <Notice kind={result.state === 'sent' ? 'success' : result.state === 'demo' ? 'info' : 'error'}>
+      <p>{result.text}</p>
+      {result.fallback && <ContactLinks />}
+    </Notice>
+    {result.state === 'invalid' && (
+      <Form id={raw.form as FormId} values={raw} errors={result.errors} />
+    )}
+    {result.state !== 'invalid' && (
+      <p>
+        <a href="/">Back to the home page</a>
+      </p>
+    )}
+  </div>
+</BaseLayout>

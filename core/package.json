@@ -1,0 +1,52 @@
+{
+  "name": "my-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "start": "node --env-file-if-exists=.env dist/server/entry.mjs",
+    "check": "npm run format:check && npm run lint && npm run types && npm test && npm run build && npm run check:site",
+    "check:site": "node scripts/check-site.mjs",
+    "check:launch": "npm run build && node scripts/check-site.mjs --launch",
+    "format": "prettier --write . --log-level warn",
+    "format:check": "prettier --check . --log-level warn",
+    "lint": "eslint .",
+    "types": "astro check --minimumFailingSeverity warning",
+    "test": "node --test --test-reporter=dot \"tests/unit/*.test.ts\"",
+    "e2e": "playwright test",
+    "new-page": "node scripts/new-page.mjs",
+    "caddy": "node scripts/caddy.mjs"
+  },
+  "dependencies": {
+    "@astrojs/node": "11.2.3",
+    "astro": "7.5.5",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0",
+    "@types/node": "22.20.8",
+    "eslint": "10.17.0",
+    "eslint-plugin-astro": "3.2.3",
+    "node-html-parser": "9.1.0",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.79.0"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "7.0.0",
+      "css-what": "8.1.0"
+    },
+    "@axe-core/playwright": {
+      "playwright-core": "$@playwright/test"
+    }
+  }
+}

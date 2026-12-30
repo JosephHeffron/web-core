@@ -1,0 +1,77 @@
+---
+import Button from '../components/Button.astro'
+import ContactLinks from '../components/ContactLinks.astro'
+import PageHeader from '../components/PageHeader.astro'
+import Todo from '../components/Todo.astro'
+import { giving } from '../giving.ts'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { site } from '../lib/site.ts'
+---
+
+<BaseLayout title="Give" description={`Support ${site.name}, and see what a gift pays for.`}>
+  <PageHeader title="Give" text="Small, regular gifts are what keep the gate open." />
+  <div class="wrap body">
+    <section aria-labelledby="gifts">
+      <h2 id="gifts">What a gift pays for</h2>
+      <ul role="list">
+        {giving.gifts.map(({ amount, does }) => (
+          <li>
+            <strong>{amount}</strong> {does}
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section class="give" aria-labelledby="how">
+      <h2 id="how">How to give</h2>
+      {giving.link ? (
+        <>
+          <Button href={giving.link}>Give online</Button>
+          <p>This opens our giving service, which takes the payment and sends your receipt.</p>
+        </>
+      ) : (
+        <Todo>the address of your giving service, in src/giving.ts</Todo>
+      )}
+      <ContactLinks lead="By check, or for a larger gift, talk to us:" />
+      {giving.taxNote && <p>{giving.taxNote}</p>}
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .body {
+    display: grid;
+    gap: var(--space-6);
+    padding-bottom: var(--space-section);
+  }
+
+  h2 {
+    margin-bottom: var(--space-3);
+    font-size: var(--text-xl);
+  }
+
+  li {
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--color-line);
+  }
+
+  li strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: var(--display-weight);
+    line-height: 1.2;
+  }
+
+  .give {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+    align-content: start;
+  }
+
+  @media (--wide) {
+    .body {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

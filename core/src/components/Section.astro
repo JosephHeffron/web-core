@@ -1,0 +1,47 @@
+---
+interface Props {
+  title: string
+  text?: string
+  /** A link beside the title, such as "All projects". */
+  link?: { label: string; href: string }
+  /** On the tinted background. */
+  tint?: boolean
+  /** The title in its own column on wide screens. */
+  split?: boolean
+  id?: string
+}
+const { title, text, link, tint, split, id } = Astro.props
+---
+
+<section class:list={['section', tint && 'section--surface']} id={id}>
+  <div class:list={['wrap', split && 'split']}>
+    <div class="section-head">
+      <h2>{title}</h2>
+      {link && <a href={link.href}>{link.label}</a>}
+      {text && <p class="lede">{text}</p>}
+    </div>
+    <div>
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .lede {
+    flex-basis: 100%;
+  }
+
+  @media (--wide) {
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: var(--space-6);
+      align-items: start;
+    }
+
+    .split .section-head {
+      display: grid;
+      margin: 0;
+    }
+  }
+</style>

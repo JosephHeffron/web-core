@@ -1,0 +1,44 @@
+{
+  "look": "counter",
+  "description": "Small shop: a few products, payment links, or orders by message",
+  "config": {
+    "tagline": "Pots for tables that get used",
+    "description": "Mugs, bowls and planters, thrown by hand in small batches and made to be washed up every day.",
+    "cta": {
+      "label": "See the shop",
+      "href": "/shop/"
+    },
+    "nav": [
+      {
+        "label": "Shop",
+        "href": "/shop/"
+      },
+      {
+        "label": "Delivery",
+        "href": "/delivery/"
+      },
+      {
+        "label": "About",
+        "href": "/about/"
+      }
+    ],
+    "footerNav": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      }
+    ],
+    "layout": {
+      "header": "bar",
+      "mobileActions": false
+    }
+  },
+  "guide": [
+    "`src/content/products/*.md`: one file per product, with its picture. Put a payment link (Stripe, Square, PayPal) in `buyUrl`; without one the page takes an order by message.",
+    "Prices are numbers, in `currency` (USD unless set). `soldOut: true` keeps the page and hides the button. The price here and at the payment link must match: nothing checks that."
+  ]
+}

@@ -1,0 +1,85 @@
+/*
+ * The site's look. Colors, type, spacing, corners and breakpoints are set here and
+ * nowhere else; components only ever use these names. Write colors as #rrggbb: the
+ * tests read them and check that every text and background pair is readable.
+ */
+
+@font-face {
+  font-family: 'Public Sans';
+  src: url('./fonts/public-sans.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Literata';
+  src: url('./fonts/literata.woff2') format('woff2');
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Page */
+  --color-bg: #ffffff;
+  --color-surface: #ebf2ec;
+  --color-text: #17251c;
+  --color-muted: #4f5f55;
+  --color-line: #cbd8ce;
+
+  /* Links, and the outline round whatever has keyboard focus */
+  --color-accent: #1c6040;
+  --color-focus: #1c6040;
+
+  /* The main button */
+  --color-action: #f4ad49;
+  --color-action-hover: #f8c57d;
+  --color-on-action: #17251c;
+
+  /* Strong bands: the call to action and the footer */
+  --color-band: #184430;
+  --color-on-band: #ffffff;
+  --color-band-muted: #c2d8ca;
+
+  /* Form messages */
+  --color-danger: #a3211f;
+  --color-success: #17603a;
+
+  /* Type */
+  --font-body: 'Public Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-display: 'Literata', Georgia, 'Times New Roman', serif;
+  --font-ui: var(--font-body);
+  --display-weight: 600;
+  --display-stretch: 100%;
+  --display-tracking: -0.02em;
+  --display-leading: 1.12;
+  --body-leading: 1.6;
+
+  /* Sizes grow with the screen, between a phone's and a laptop's */
+  --text-s: 0.9rem;
+  --text-m: 1.0625rem;
+  --text-l: clamp(1.15rem, 1.1rem + 0.3vw, 1.3rem);
+  --text-xl: clamp(1.35rem, 1.25rem + 0.5vw, 1.6rem);
+  --text-2xl: clamp(1.75rem, 1.5rem + 1.2vw, 2.4rem);
+  --text-3xl: clamp(2.3rem, 1.8rem + 2.4vw, 3.6rem);
+
+  /* Space */
+  --space-1: 0.5rem;
+  --space-2: 0.75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --space-section: clamp(3rem, 2rem + 4vw, 5.5rem);
+
+  /* Shape */
+  --radius: 10px;
+  --radius-button: 10px;
+  --wrap: 70rem;
+  --measure: 42rem;
+}
+
+/* Breakpoints: `@media (--wide)` works in any component. */
+@custom-media --wide (min-width: 48rem);
+@custom-media --narrow (max-width: 47.99rem);

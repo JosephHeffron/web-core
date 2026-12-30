@@ -1,0 +1,50 @@
+---
+// Only real words from real customers, with their permission.
+interface Props {
+  items: { quote: string; name: string; detail?: string }[]
+}
+const { items } = Astro.props
+---
+
+<ul role="list" class="reviews">
+  {items.map(({ quote, name, detail }) => (
+    <li>
+      <figure>
+        <blockquote>{quote}</blockquote>
+        <figcaption>
+          <strong>{name}</strong>
+          {detail && <span>{detail}</span>}
+        </figcaption>
+      </figure>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .reviews {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+    gap: var(--space-5);
+  }
+
+  figure {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  blockquote {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-l);
+    line-height: 1.4;
+  }
+
+  figcaption {
+    display: grid;
+    font-size: var(--text-s);
+  }
+
+  figcaption span {
+    color: var(--color-muted);
+  }
+</style>

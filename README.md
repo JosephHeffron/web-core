@@ -10,13 +10,24 @@ to this folder, no account, database or key needed to run it. Needs Node 22.23.4
 cd ../northline && npm ci && npm run dev     # http://localhost:4321
 ```
 
-| Preset        | For                               | Adds to the core                                         |
-| ------------- | --------------------------------- | -------------------------------------------------------- |
-| `blank`       | Anything (the default)            | Home, about, contact, privacy                            |
-| `services`    | Trades and other local businesses | Service pages, areas, questions, quote request, call bar |
-| `publication` | Magazines, blogs, newsletters     | Articles, topics, RSS feed, light and dark theme         |
+| Preset        | For                                  | Adds to the core                                         |
+| ------------- | ------------------------------------ | -------------------------------------------------------- |
+| `blank`       | Anything (the default)               | Home, about, contact, privacy                            |
+| `services`    | Trades and other local businesses    | Service pages, areas, questions, quote request, call bar |
+| `publication` | Magazines, blogs, newsletters        | Articles, topics, RSS feed, light and dark theme         |
+| `portfolio`   | Designers, photographers, makers     | Projects with large pictures and case studies            |
+| `restaurant`  | Restaurants, cafés, bars             | Menu, opening hours, directions, table requests          |
+| `event`       | A conference, festival, workshop     | One long page: date, schedule, speakers, tickets         |
+| `nonprofit`   | Churches, charities, clubs           | What you do, what is on, giving, volunteering            |
+| `launch`      | An app or product                    | What it does, pricing, changes, waitlist                 |
+| `docs`        | Help centers and manuals             | Grouped pages, side menu, search                         |
+| `shop`        | A few products, sold by payment link | Product pages with a payment link, or orders by message  |
 
-Other options: `--name --url --phone --email --tagline --dest --host node|vercel --install --git`.
+Every preset has its own look (colors, type, shapes). `--look` swaps it for another: `plain`, `atelier`,
+`commons`, `counter`, `journal`, `manual`, `poster`, `signal`, `table` or `workshop`. `./new-site --help`
+says what each one is like.
+
+Other options: `--look --name --url --phone --email --tagline --dest --host node|vercel --install --git`.
 For no typing at all, copy [docs/example-site.json](docs/example-site.json), edit it and run
 `./new-site --config my-site.json`. On Windows, write `node new-site` in place of `./new-site`.
 

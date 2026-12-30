@@ -1,0 +1,26 @@
+[
+  {
+    "id": "director",
+    "order": 1,
+    "name": "Adaeze Lund",
+    "role": "Director",
+    "text": "Keeps the lights on and the hoses mended.",
+    "sample": true
+  },
+  {
+    "id": "garden",
+    "order": 2,
+    "name": "Joel Marsh",
+    "role": "Head gardener",
+    "text": "Ask about compost.",
+    "sample": true
+  },
+  {
+    "id": "kitchen",
+    "order": 3,
+    "name": "Pilar Quist",
+    "role": "Kitchen lead",
+    "text": "Cooks for eighty with a day of warning.",
+    "sample": true
+  }
+]

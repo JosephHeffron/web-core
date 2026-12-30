@@ -1,0 +1,59 @@
+{
+  "look": "table",
+  "description": "Restaurant, café or bar: menu, opening hours, directions, table requests",
+  "config": {
+    "tagline": "Supper from the garden and the grill",
+    "description": "A small neighborhood restaurant. The menu changes with the season, and there is always a table for walk-ins.",
+    "contact": {
+      "address": {
+        "street": "12 Mill Street",
+        "city": "Northfield",
+        "region": "OH",
+        "postalCode": "45000",
+        "country": "US"
+      },
+      "hours": [
+        "Wednesday to Saturday, 5 to 10 pm",
+        "Sunday, noon to 4 pm",
+        "Closed Monday and Tuesday"
+      ]
+    },
+    "cta": {
+      "label": "Ask for a table",
+      "href": "/reserve/"
+    },
+    "nav": [
+      {
+        "label": "Menu",
+        "href": "/menu/"
+      },
+      {
+        "label": "Visit",
+        "href": "/visit/"
+      },
+      {
+        "label": "About",
+        "href": "/about/"
+      }
+    ],
+    "footerNav": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      }
+    ],
+    "businessType": "Restaurant",
+    "layout": {
+      "header": "bar",
+      "mobileActions": true
+    }
+  },
+  "guide": [
+    "`src/content/menu.json`: the menu, one entry per section. The address and hours are in `site.config.json`.",
+    "`src/pages/reserve.astro` asks for a table. It is a request: never word it as a confirmed booking."
+  ]
+}

@@ -1,0 +1,48 @@
+---
+import { docHref, getGroups } from '../lib/docs.ts'
+
+const groups = await getGroups()
+---
+
+<div class="groups">
+  {groups.map((group) => (
+    <section>
+      <h2>{group.title}</h2>
+      <ul role="list">
+        {group.docs.map((doc) => (
+          <li>
+            <a href={docHref(doc)}>{doc.data.title}</a>
+            <p>{doc.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>
+
+<style>
+  .groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+    gap: var(--space-6) var(--space-5);
+  }
+
+  h2 {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-xl);
+  }
+
+  li {
+    padding-block: var(--space-2);
+    border-top: 1px solid var(--color-line);
+  }
+
+  a {
+    font-weight: 650;
+  }
+
+  p {
+    color: var(--color-muted);
+    font-size: var(--text-s);
+  }
+</style>

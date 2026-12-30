@@ -1,0 +1,30 @@
+[
+  {
+    "id": "day",
+    "order": 1,
+    "name": "Day ticket",
+    "price": "$85",
+    "text": "The talks, lunch and a drink at the end.",
+    "includes": ["Every talk", "Lunch and coffee"],
+    "sample": true
+  },
+  {
+    "id": "workshop",
+    "order": 2,
+    "name": "Day and workshop",
+    "price": "$140",
+    "text": "The whole day, with your hands busy.",
+    "includes": ["Everything in a day ticket", "One workshop, materials included"],
+    "featured": true,
+    "sample": true
+  },
+  {
+    "id": "student",
+    "order": 3,
+    "name": "Student",
+    "price": "$35",
+    "text": "Bring a student card.",
+    "includes": ["Everything in a day ticket"],
+    "sample": true
+  }
+]

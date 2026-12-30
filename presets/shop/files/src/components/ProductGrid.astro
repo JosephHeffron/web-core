@@ -1,0 +1,74 @@
+---
+import { Image } from 'astro:assets'
+import { priceOf, type Product } from '../lib/products.ts'
+
+interface Props {
+  products: Product[]
+  level?: 2 | 3
+}
+const { products, level = 2 } = Astro.props
+const Heading = `h${level}` as 'h2' | 'h3'
+---
+
+<ul role="list">
+  {products.map((product) => (
+    <li>
+      <Image
+        src={product.data.image}
+        alt={product.data.imageAlt}
+        width={800}
+        sizes="(min-width: 64rem) 24rem, 50vw"
+      />
+      <Heading>
+        <a href={`/shop/${product.id}/`}>{product.data.title}</a>
+      </Heading>
+      <p>{product.data.soldOut ? 'Sold out' : priceOf(product)}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(15rem, 45%), 1fr));
+    gap: var(--space-5) var(--space-3);
+  }
+
+  li {
+    position: relative;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    margin-bottom: var(--space-2);
+    border-radius: var(--radius);
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  :is(h2, h3) {
+    font-size: var(--text-l);
+    line-height: 1.2;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  li:hover a {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+
+  p {
+    color: var(--color-muted);
+  }
+</style>

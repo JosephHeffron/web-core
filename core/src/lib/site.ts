@@ -7,6 +7,17 @@ export const site = parseSite(raw)
 export const phoneHref = site.contact.phone && telHref(site.contact.phone)
 export const emailHref = site.contact.email && `mailto:${site.contact.email}`
 
+const { address } = site.contact
+/** "12 Mill Street", "Northfield, OH 45000" */
+export const addressLines = address
+  ? [
+      address.street,
+      [address.city, [address.region, address.postalCode].filter(Boolean).join(' ')]
+        .filter(Boolean)
+        .join(', '),
+    ].filter((line) => line !== undefined && line !== '')
+  : []
+
 export const absoluteUrl = (path: string) => new URL(path, site.url).href
 
 /** Is `href` this page, or (except for Home) the section it is in? */

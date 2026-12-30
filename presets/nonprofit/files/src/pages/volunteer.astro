@@ -1,0 +1,22 @@
+---
+import Form from '../components/Form.astro'
+import PageHeader from '../components/PageHeader.astro'
+import BaseLayout from '../layouts/BaseLayout.astro'
+---
+
+<BaseLayout title="Volunteer" description="Offer your time. An hour is enough.">
+  <PageHeader title="Volunteer" text="An hour is enough. We will find you something that suits." />
+  <div class="wrap body">
+    <Form id="volunteer" />
+  </div>
+</BaseLayout>
+
+<style>
+  .body {
+    padding-bottom: var(--space-section);
+  }
+
+  .body > :global(form) {
+    max-width: var(--measure);
+  }
+</style>

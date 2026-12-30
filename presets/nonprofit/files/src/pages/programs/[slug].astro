@@ -1,0 +1,28 @@
+---
+import { getCollection, render } from 'astro:content'
+import Button from '../../components/Button.astro'
+import PageLayout from '../../layouts/PageLayout.astro'
+
+export async function getStaticPaths() {
+  const programs = await getCollection('programs')
+  return programs.map((program) => ({ params: { slug: program.id }, props: { program } }))
+}
+
+const { program } = Astro.props
+const { title, summary, when } = program.data
+const { Content } = await render(program)
+---
+
+<PageLayout title={title} description={summary} intro={summary} cta="Keep it free for everyone">
+  {when && (
+    <p>
+      <strong>When:</strong> {when}
+    </p>
+  )}
+  <Content />
+  <div class="actions">
+    <Button href="/volunteer/" kind="quiet">
+      Help run it
+    </Button>
+  </div>
+</PageLayout>

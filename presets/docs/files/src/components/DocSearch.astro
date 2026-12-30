@@ -1,0 +1,112 @@
+---
+// Finds pages as you type. Without JavaScript it is not shown: the lists do the job.
+---
+
+<doc-search hidden>
+  <label for="doc-search">Search the guides</label>
+  <input id="doc-search" type="search" autocomplete="off" aria-describedby="doc-search-status" />
+  <p id="doc-search-status" role="status"></p>
+  <ul role="list"></ul>
+</doc-search>
+
+<script>
+  import { search, type Entry } from '../lib/search.ts'
+
+  class DocSearch extends HTMLElement {
+    #entries: Promise<Entry[]> | null = null
+
+    connectedCallback() {
+      this.hidden = false
+      const input = this.querySelector('input')!
+      const status = this.querySelector('p')!
+      const list = this.querySelector('ul')!
+      input.addEventListener('input', async () => {
+        const query = input.value.trim()
+        let found: Entry[] = []
+        try {
+          if (query) found = search(await this.#load(), query)
+        } catch {
+          status.textContent = 'Search is not working just now. The lists below have every page.'
+          list.replaceChildren()
+          return
+        }
+        // Something newer was typed while the list was loading.
+        if (query !== input.value.trim()) return
+        status.textContent = !query
+          ? ''
+          : found.length === 1
+            ? '1 page'
+            : found.length
+              ? `${found.length} pages`
+              : 'Nothing found. Try one simpler word.'
+        list.replaceChildren(
+          ...found.map((entry) => {
+            const [item, link, about] = ['li', 'a', 'span'].map((t) => document.createElement(t))
+            link!.setAttribute('href', entry.href)
+            link!.textContent = entry.title
+            about!.textContent = entry.about
+            item!.append(link!, about!)
+            return item!
+          }),
+        )
+      })
+    }
+
+    #load() {
+      this.#entries ??= fetch('/docs-index.json').then((response) => {
+        if (!response.ok) throw new Error(String(response.status))
+        return response.json()
+      })
+      // A failure is not kept, so the next letter tries again.
+      this.#entries.catch(() => (this.#entries = null))
+      return this.#entries
+    }
+  }
+  customElements.define('doc-search', DocSearch)
+</script>
+
+<style>
+  doc-search {
+    display: grid;
+    gap: var(--space-1);
+    width: 100%;
+    max-width: var(--measure);
+  }
+
+  doc-search[hidden] {
+    display: none;
+  }
+
+  label {
+    font-weight: 650;
+  }
+
+  input {
+    min-height: 3rem;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--color-muted);
+    border-radius: var(--radius);
+    background: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  p {
+    color: var(--color-muted);
+    font-size: var(--text-s);
+  }
+
+  p:empty {
+    display: none;
+  }
+
+  ul :global(li) {
+    display: grid;
+    padding-block: var(--space-2);
+    border-top: 1px solid var(--color-line);
+  }
+
+  ul :global(span) {
+    color: var(--color-muted);
+    font-size: var(--text-s);
+  }
+</style>

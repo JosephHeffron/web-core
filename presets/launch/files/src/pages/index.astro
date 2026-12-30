@@ -1,0 +1,123 @@
+---
+import { getCollection, render } from 'astro:content'
+import { Image } from 'astro:assets'
+import Button from '../components/Button.astro'
+import CallToAction from '../components/CallToAction.astro'
+import Plans from '../components/Plans.astro'
+import Reviews from '../components/Reviews.astro'
+import Section from '../components/Section.astro'
+import app from '../images/app.png'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { byOrder, items } from '../lib/lists.ts'
+import { site } from '../lib/site.ts'
+
+const features = await Promise.all(
+  byOrder(await getCollection('features')).map(async (feature) => ({
+    ...feature.data,
+    ...(await render(feature)),
+  })),
+)
+const reviews = items(await getCollection('reviews'))
+const plans = items(await getCollection('plans'))
+---
+
+<BaseLayout description={site.description}>
+  <div class="wrap top">
+    <h1>{site.tagline}</h1>
+    <p class="lede">{site.description}</p>
+    <div class="actions">
+      <Button href={site.cta.href}>{site.cta.label}</Button>
+      <Button href="/pricing/" kind="quiet">
+        See pricing
+      </Button>
+    </div>
+    {/* A stand-in for a screenshot of your product. */}
+    <div data-sample>
+      <Image
+        src={app}
+        alt="A month of shifts, with two of them picked out"
+        width={1600}
+        sizes="(min-width: 74rem) 72rem, 100vw"
+        priority
+      />
+    </div>
+  </div>
+
+  <section class="wrap features" id="features" aria-label="Features">
+    {features.map(({ title, image, imageAlt, Content }) => (
+      <div class:list={['feature', image && 'feature--picture']}>
+        <div class="feature__text">
+          <h2>{title}</h2>
+          <Content />
+        </div>
+        {image && (
+          <Image src={image} alt={imageAlt} width={1100} sizes="(min-width: 48rem) 50vw, 100vw" />
+        )}
+      </div>
+    ))}
+  </section>
+
+  {reviews.length > 0 && (
+    <Section title="What people say" tint>
+      <Reviews items={reviews} />
+    </Section>
+  )}
+  <Section title="Pricing" link={{ label: 'Questions about pricing', href: '/pricing/' }}>
+    <Plans items={plans} />
+  </Section>
+  <CallToAction title="Be on the list before the next schedule is due" />
+</BaseLayout>
+
+<style>
+  .top {
+    display: grid;
+    gap: var(--space-4);
+    padding-top: var(--space-section);
+  }
+
+  .top h1 {
+    max-width: 16ch;
+  }
+
+  .top :global(img) {
+    display: block;
+    width: 100%;
+    margin-top: var(--space-4);
+    border-radius: var(--radius);
+  }
+
+  .features {
+    display: grid;
+    gap: var(--space-section);
+    padding-block: var(--space-section);
+  }
+
+  .feature {
+    display: grid;
+    gap: var(--space-4) var(--space-6);
+    align-items: center;
+  }
+
+  .feature__text {
+    display: grid;
+    gap: var(--space-3);
+    max-width: 30rem;
+    font-size: var(--text-l);
+  }
+
+  .feature :global(img) {
+    display: block;
+    width: 100%;
+    border-radius: var(--radius);
+  }
+
+  @media (--wide) {
+    .feature--picture {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .feature--picture:nth-child(even) .feature__text {
+      order: 1;
+    }
+  }
+</style>

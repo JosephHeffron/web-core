@@ -1,0 +1,46 @@
+---
+interface Props {
+  items: { name: string; price?: string; text?: string; tags?: string[] }[]
+}
+const { items } = Astro.props
+---
+
+<ul role="list">
+  {items.map((item) => (
+    <li>
+      <p class="line">
+        <strong>{item.name}</strong>
+        {item.price && <span class="price">{item.price}</span>}
+      </p>
+      {(item.text || item.tags?.length) && (
+        <p class="text">
+          {item.text} {item.tags?.length ? <em>({item.tags.join(', ')})</em> : null}
+        </p>
+      )}
+    </li>
+  ))}
+</ul>
+
+<style>
+  li {
+    padding-block: var(--space-2);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .line {
+    display: flex;
+    gap: var(--space-4);
+    justify-content: space-between;
+  }
+
+  .price {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .text {
+    max-width: 34rem;
+    color: var(--color-muted);
+    font-size: var(--text-s);
+  }
+</style>

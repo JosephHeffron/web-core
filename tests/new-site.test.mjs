@@ -14,7 +14,7 @@ import {
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, test } from 'node:test'
-import { hosts, presets, starter } from '../tools/create.mjs'
+import { hosts, looks, presets, starter } from '../tools/create.mjs'
 
 const temp = mkdtempSync(join(tmpdir(), 'web-core-'))
 after(() => rmSync(temp, { recursive: true }))
@@ -116,7 +116,7 @@ test('refuses bad input and leaves nothing behind', () => {
     [['Upper'], /cannot be a folder name/],
     [['a--b'], /cannot be a folder name/],
     [['a', 'b'], /Only one site/],
-    [['x', '--preset', 'shop'], /no preset "shop"\. Choose: blank, publication, services/],
+    [['x', '--preset', 'bakery'], /no preset "bakery"\. Choose: blank, docs, event/],
     [['x', '--host', '../presets'], /no host/],
     [['x', '--url', 'example.com'], /not an address/],
     [['x', '--url', 'https://a.test/path'], /only https:\/\/ and the domain/],
@@ -210,4 +210,32 @@ test('every generated CLAUDE.md stays under 500 words', () => {
     const words = readFileSync(join(temp, `words-${preset}`, 'CLAUDE.md'), 'utf8').split(/\s+/)
     assert.ok(words.length < 500, `${preset}: ${words.length} words`)
   }
+})
+
+test('every look sets the same names, and can be put on any preset', () => {
+  const names = (file) =>
+    [
+      ...new Set([...readFileSync(file, 'utf8').matchAll(/^\s+(--[\w-]+):/gm)].map((m) => m[1])),
+    ].sort()
+  const expected = names(join(starter, 'core/src/theme/theme.css'))
+  for (const look of looks().filter((l) => l !== 'plain')) {
+    assert.deepEqual(names(join(starter, 'looks', look, 'theme.css')), expected, look)
+    const fonts = readdirSync(join(starter, 'looks', look, 'fonts'))
+    assert.ok(fonts.includes('card.ttf') && fonts.includes('OFL-card.txt'), look)
+  }
+  assert.equal(
+    run('dressed', '--preset', 'shop', '--look', 'journal', '--dest', 'dressed').status,
+    0,
+  )
+  const theme = readFileSync(join(temp, 'dressed/src/theme/theme.css'), 'utf8')
+  assert.equal(theme, readFileSync(join(starter, 'looks/journal/theme.css'), 'utf8'))
+  assert.equal(json('dressed', 'package.json').webCore.look, 'journal')
+  assert.ok(!existsSync(join(temp, 'dressed/src/theme/look.json')))
+  assert.match(run('odd', '--look', 'neon').stderr, /no look "neon"/)
+})
+
+test('the launch check knows the example address', () => {
+  assert.equal(run('bistro', '--preset', 'restaurant', '--dest', 'bistro').status, 0)
+  const { street } = json('bistro', 'site.config.json').contact.address
+  assert.ok(readFileSync(join(starter, 'core/scripts/check-site.mjs'), 'utf8').includes(street))
 })

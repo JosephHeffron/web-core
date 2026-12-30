@@ -1,0 +1,64 @@
+---
+import { getCollection } from 'astro:content'
+import CallToAction from '../components/CallToAction.astro'
+import PageHeader from '../components/PageHeader.astro'
+import PriceList from '../components/PriceList.astro'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { byOrder } from '../lib/lists.ts'
+import { site } from '../lib/site.ts'
+
+const sections = byOrder(await getCollection('menu'))
+const schema = {
+  '@type': 'Menu',
+  name: `${site.name} menu`,
+  hasMenuSection: sections.map(({ data }) => ({
+    '@type': 'MenuSection',
+    name: data.title,
+    hasMenuItem: data.items.map(({ name, text }) => ({
+      '@type': 'MenuItem',
+      name,
+      ...(text && { description: text }),
+    })),
+  })),
+}
+---
+
+<BaseLayout title="Menu" description={`What is on the menu at ${site.name}.`} schema={schema}>
+  <PageHeader
+    title="Menu"
+    text="It changes often. Tell us about allergies before you order: every dish is made in one kitchen."
+  />
+  <div class="wrap menu">
+    {sections.map(({ id, data }) => (
+      <section aria-labelledby={id}>
+        <h2 id={id}>{data.title}</h2>
+        {data.note && <p>{data.note}</p>}
+        <PriceList items={data.items} />
+      </section>
+    ))}
+  </div>
+  <CallToAction title="Hungry?" />
+</BaseLayout>
+
+<style>
+  .menu {
+    display: grid;
+    gap: var(--space-6);
+    padding-bottom: var(--space-section);
+  }
+
+  h2 {
+    margin-bottom: var(--space-3);
+  }
+
+  section > p {
+    margin-bottom: var(--space-3);
+    color: var(--color-muted);
+  }
+
+  @media (--wide) {
+    .menu {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

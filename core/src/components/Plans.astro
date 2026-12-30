@@ -1,0 +1,84 @@
+---
+import { site } from '../lib/site.ts'
+import Button from './Button.astro'
+
+interface Props {
+  items: {
+    name: string
+    price: string
+    period?: string
+    text?: string
+    includes: string[]
+    featured?: boolean
+  }[]
+  /** Where every button goes, and what it says. Defaults to the site's main action. */
+  action?: { label: string; href: string }
+}
+const { items, action = site.cta } = Astro.props
+---
+
+<ul role="list" class="plans">
+  {items.map((plan) => (
+    <li class:list={[plan.featured && 'plan--featured']}>
+      <h3>{plan.name}</h3>
+      <p class="price">
+        <strong>{plan.price}</strong> {plan.period}
+      </p>
+      {plan.text && <p>{plan.text}</p>}
+      <ul class="includes">
+        {plan.includes.map((line) => (
+          <li>{line}</li>
+        ))}
+      </ul>
+      <Button href={action.href} kind={plan.featured ? 'main' : 'quiet'}>
+        {action.label}
+        <span class="visually-hidden">: {plan.name}</span>
+      </Button>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .plans {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+    gap: var(--space-4);
+  }
+
+  .plans > li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5) var(--space-4);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background: var(--color-bg);
+  }
+
+  .plans > .plan--featured {
+    border: 3px solid var(--color-accent);
+  }
+
+  .price strong {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: var(--display-weight);
+    line-height: 1;
+  }
+
+  .price {
+    color: var(--color-muted);
+  }
+
+  .price strong {
+    color: var(--color-text);
+  }
+
+  .includes {
+    display: grid;
+    gap: var(--space-1);
+    flex: 1;
+    align-content: start;
+    padding-left: 1.2em;
+  }
+</style>

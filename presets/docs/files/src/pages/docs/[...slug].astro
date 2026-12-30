@@ -1,0 +1,160 @@
+---
+import { render } from 'astro:content'
+import CallToAction from '../../components/CallToAction.astro'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { docHref, getGroups } from '../../lib/docs.ts'
+import { formatDate } from '../../lib/site.ts'
+
+export async function getStaticPaths() {
+  const groups = await getGroups()
+  const all = groups.flatMap((group) => group.docs)
+  return all.map((doc, i) => ({
+    params: { slug: doc.id },
+    props: { doc, groups, previous: all[i - 1], next: all[i + 1] },
+  }))
+}
+
+const { doc, groups, previous, next } = Astro.props
+const { title, description, updated } = doc.data
+const { Content } = await render(doc)
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="wrap columns">
+    <nav class="side" aria-label="Guides">
+      {groups.map((group) => (
+        <>
+          <p>{group.title}</p>
+          <ul role="list">
+            {group.docs.map((d) => (
+              <li>
+                <a href={docHref(d)} aria-current={d.id === doc.id ? 'page' : undefined}>
+                  {d.data.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))}
+    </nav>
+    <article>
+      <h1>{title}</h1>
+      <p class="lede">{description}</p>
+      <div class="prose">
+        <Content />
+      </div>
+      {updated && <p class="updated">Updated {formatDate(updated)}</p>}
+      <nav class="turn" aria-label="Previous and next">
+        {previous && (
+          <a href={docHref(previous)} rel="prev">
+            <span>Previous</span> {previous.data.title}
+          </a>
+        )}
+        {next && (
+          <a class="turn__next" href={docHref(next)} rel="next">
+            <span>Next</span> {next.data.title}
+          </a>
+        )}
+      </nav>
+    </article>
+  </div>
+  <CallToAction title="Still stuck?" />
+</BaseLayout>
+
+<style>
+  .columns {
+    display: grid;
+    gap: var(--space-6);
+    padding-block: var(--space-6) var(--space-section);
+  }
+
+  article {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    min-width: 0;
+  }
+
+  .prose {
+    margin-top: var(--space-3);
+  }
+
+  .side {
+    font-size: var(--text-s);
+  }
+
+  .side p {
+    margin-top: var(--space-4);
+    font-weight: 700;
+  }
+
+  .side p:first-child {
+    margin-top: 0;
+  }
+
+  .side a {
+    display: block;
+    padding: 0.35rem var(--space-2);
+    border-left: 2px solid var(--color-line);
+    color: var(--color-muted);
+    text-decoration: none;
+  }
+
+  .side a:hover {
+    text-decoration: underline;
+  }
+
+  .side a[aria-current] {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    font-weight: 650;
+  }
+
+  .updated {
+    color: var(--color-muted);
+    font-size: var(--text-s);
+  }
+
+  .turn {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    justify-content: space-between;
+    max-width: var(--measure);
+    margin-top: var(--space-5);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .turn span {
+    display: block;
+    color: var(--color-muted);
+    font-size: var(--text-s);
+  }
+
+  .turn__next {
+    margin-left: auto;
+    text-align: right;
+  }
+
+  /* On a phone the page comes first and the menu follows it. */
+  @media (--narrow) {
+    .side {
+      order: 1;
+    }
+  }
+
+  @media (--wide) {
+    .columns {
+      grid-template-columns: 16rem minmax(0, 1fr);
+    }
+
+    .side {
+      position: sticky;
+      top: var(--space-4);
+      align-self: start;
+      max-height: calc(100vh - 2rem);
+      overflow-y: auto;
+    }
+  }
+</style>

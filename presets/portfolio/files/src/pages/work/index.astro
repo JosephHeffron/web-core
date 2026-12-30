@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content'
+import CallToAction from '../../components/CallToAction.astro'
+import PageHeader from '../../components/PageHeader.astro'
+import WorkGrid from '../../components/WorkGrid.astro'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { byOrder } from '../../lib/lists.ts'
+import { site } from '../../lib/site.ts'
+
+const projects = byOrder(await getCollection('projects'))
+---
+
+<BaseLayout title="Work" description={`Projects by ${site.name}.`}>
+  <PageHeader title="Work" />
+  <div class="wrap body">
+    <WorkGrid projects={projects} />
+  </div>
+  <CallToAction title="Yours could be next" />
+</BaseLayout>
+
+<style>
+  .body {
+    padding-bottom: var(--space-section);
+  }
+</style>

@@ -1,0 +1,22 @@
+---
+import CallToAction from '../components/CallToAction.astro'
+import PageHeader from '../components/PageHeader.astro'
+import Visit from '../components/Visit.astro'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { site } from '../lib/site.ts'
+---
+
+<BaseLayout title="Visit" description={`Where to find ${site.name}, and when we are open.`}>
+  <PageHeader title="Visit" text="Walk-ins are welcome. Larger groups should ask ahead." />
+  <section class="wrap body" aria-label="Address and hours">
+    <h2 class="visually-hidden">Address and hours</h2>
+    <Visit />
+  </section>
+  <CallToAction title="Coming with friends?" />
+</BaseLayout>
+
+<style>
+  .body {
+    padding-bottom: var(--space-section);
+  }
+</style>

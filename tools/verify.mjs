@@ -1,6 +1,8 @@
 // Proves the starter works: makes real sites in a temporary folder and puts each through every
-// check it ships with, in a browser. Takes one to two minutes. Run it before changing a version.
-//   npm run verify            (add -- --keep to look at the sites afterwards)
+// check it ships with, in a browser. Takes two to three minutes. Run it before changing a version.
+//   npm run verify
+//   npm run verify -- --only shop,docs     only these presets, while working on them
+//   npm run verify -- --keep               leaves the sites there to look at
 import { execFile, execFileSync, spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import {
@@ -16,7 +18,7 @@ import {
 import { tmpdir } from 'node:os'
 import { basename, join } from 'node:path'
 import { promisify } from 'node:util'
-import { create, starter } from './create.mjs'
+import { create, presets, starter } from './create.mjs'
 
 const temp = mkdtempSync(join(tmpdir(), 'web-core-verify-'))
 const at = (...path) => join(temp, ...path)
@@ -44,9 +46,27 @@ const expect = (condition, message) => {
 const npm = (cwd, args, env = {}) =>
   run('npm', args, { cwd, env: { ...process.env, ...env }, maxBuffer: 1e8 })
 
+/** Starts at most four at a time, so a small machine is not swamped. Settles like `Promise.all`. */
+async function inTurn(list, work) {
+  const running = new Set()
+  const all = []
+  for (const item of list) {
+    if (running.size >= 4) await Promise.race(running)
+    const task = Promise.resolve(work(item))
+    const slot = task.then(
+      () => running.delete(slot),
+      () => running.delete(slot),
+    )
+    running.add(slot)
+    all.push(task)
+  }
+  await Promise.allSettled(all)
+  return all
+}
+
 /** Does the same on all sites at once, and lets every one finish so none is left running. */
 async function onEvery(work) {
-  const done = await Promise.allSettled(sites.map(work))
+  const done = await Promise.allSettled(await inTurn(sites, work))
   const bad = done.flatMap((d, i) =>
     d.status === 'rejected' ? [`${sites[i]}: ${d.reason.message}\n${d.reason.stdout ?? ''}`] : [],
   )
@@ -71,9 +91,16 @@ const htmlOf = (site) => {
 }
 
 const starterBefore = fingerprint(starter)
-const sites = ['copied', 'northline', 'fieldnotes', 'onvercel']
+const only = process.argv[process.argv.indexOf('--only') + 1]?.split(',')
+const wanted = process.argv.includes('--only') ? only : presets()
+// Two presets carry the checks further down, under names of their own.
+const others = presets().filter((p) => !['blank', 'services', 'publication'].includes(p))
+const sites = [
+  ...['copied', 'northline', 'fieldnotes', 'onvercel'],
+  ...others.filter((p) => wanted.includes(p)),
+]
 
-await step('make four sites: a plain copy, services, publication, Vercel', () => {
+await step(`make ${sites.length} sites: a plain copy, the presets, one for Vercel`, () => {
   cpSync(join(starter, 'core'), at('copied'), {
     recursive: true,
     filter: (f) => !['node_modules', 'dist', '.astro', 'test-results'].includes(basename(f)),
@@ -81,6 +108,8 @@ await step('make four sites: a plain copy, services, publication, Vercel', () =>
   create({ slug: 'northline', preset: 'services', dest: at('northline') })
   create({ slug: 'fieldnotes', preset: 'publication', dest: at('fieldnotes') })
   create({ slug: 'onvercel', preset: 'services', host: 'vercel', dest: at('onvercel') })
+  for (const preset of others)
+    if (sites.includes(preset)) create({ slug: preset, preset, dest: at(preset) })
 })
 await step('install each from its lockfile', () =>
   onEvery((site) => npm(at(site), ['ci', '--no-audit', '--no-fund', '--prefer-offline'])),
@@ -138,14 +167,21 @@ await step('a second site with the same name is refused', () => {
   throw new Error('it was not refused')
 })
 
-for (const site of ['copied', 'northline', 'fieldnotes'])
-  await step(`browser tests: ${site}`, async () => {
-    const { stdout } = await run('npx', ['playwright', 'test', '--trace', 'off'], {
-      cwd: at(site),
-      maxBuffer: 1e8,
-    })
+const tested = sites.filter((site) => site !== 'onvercel')
+await inTurn(tested, (site) =>
+  step(`browser tests: ${site}`, async () => {
+    const { stdout } = await run(
+      'npx',
+      ['playwright', 'test', '--trace', 'off', '--workers', '2'],
+      {
+        cwd: at(site),
+        env: { ...process.env, E2E_PORT: String(4500 + 10 * sites.indexOf(site)) },
+        maxBuffer: 1e8,
+      },
+    )
     return stdout.match(/\d+ passed/)?.[0]
-  })
+  }),
+)
 
 await step('Vercel build: pages, sitemap and the form function', async () => {
   await npm(at('onvercel'), ['run', 'build'], { VERCEL: '1' })

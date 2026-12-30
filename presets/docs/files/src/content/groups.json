@@ -1,0 +1,20 @@
+[
+  {
+    "id": "start",
+    "order": 1,
+    "title": "Getting started",
+    "sample": true
+  },
+  {
+    "id": "use",
+    "order": 2,
+    "title": "Everyday use",
+    "sample": true
+  },
+  {
+    "id": "fix",
+    "order": 3,
+    "title": "When something is wrong",
+    "sample": true
+  }
+]

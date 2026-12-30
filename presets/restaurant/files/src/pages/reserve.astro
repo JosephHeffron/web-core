@@ -1,0 +1,28 @@
+---
+import Form from '../components/Form.astro'
+import PageHeader from '../components/PageHeader.astro'
+import BaseLayout from '../layouts/BaseLayout.astro'
+---
+
+<BaseLayout
+  title="Ask for a table"
+  description="Ask for a table. We confirm every request ourselves."
+>
+  <PageHeader
+    title="Ask for a table"
+    text="We answer every request. Your table is held once you hear from us."
+  />
+  <div class="wrap body">
+    <Form id="table" />
+  </div>
+</BaseLayout>
+
+<style>
+  .body {
+    padding-bottom: var(--space-section);
+  }
+
+  .body > :global(form) {
+    max-width: var(--measure);
+  }
+</style>

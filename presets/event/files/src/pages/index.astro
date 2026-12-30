@@ -1,0 +1,132 @@
+---
+import { getCollection } from 'astro:content'
+import Button from '../components/Button.astro'
+import Faq from '../components/Faq.astro'
+import Hero from '../components/Hero.astro'
+import People from '../components/People.astro'
+import Plans from '../components/Plans.astro'
+import Section from '../components/Section.astro'
+import { dates, directions, event, eventSchema, hours } from '../event.ts'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { items } from '../lib/lists.ts'
+import { site } from '../lib/site.ts'
+
+const schedule = items(await getCollection('schedule'))
+const speakers = items(await getCollection('speakers'))
+const tickets = items(await getCollection('tickets'))
+const faqs = items(await getCollection('faqs'))
+const { venue } = event
+---
+
+<BaseLayout description={site.description} schema={eventSchema(site.name, site.description)}>
+  <Hero look="band" title={site.tagline} text={site.description}>
+    <Button href={site.cta.href}>{site.cta.label}</Button>
+    <Button href="/#schedule" kind="quiet">
+      See the schedule
+    </Button>
+    <dl slot="after" data-sample={event.sample || undefined}>
+      <div>
+        <dt>When</dt>
+        <dd>{dates}</dd>
+        <dd>{hours}</dd>
+      </div>
+      <div>
+        <dt>Where</dt>
+        <dd>{venue.name}</dd>
+        <dd>{venue.city}</dd>
+      </div>
+    </dl>
+  </Hero>
+
+  <Section title="Schedule" id="schedule" split>
+    <ol role="list" class="schedule">
+      {schedule.map(({ time, title, who, text }) => (
+        <li>
+          <span class="time">{time}</span>
+          <div>
+            <h3>{title}</h3>
+            {who && <p class="who">{who}</p>}
+            {text && <p>{text}</p>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </Section>
+  <Section title="Speakers" id="speakers" tint>
+    <People items={speakers} />
+  </Section>
+  <Section title="Tickets" id="tickets">
+    <Plans items={tickets} />
+  </Section>
+  <Section title="Venue" id="venue" tint split>
+    <div class="venue">
+      <address>
+        <strong>{venue.name}</strong>
+        <br />
+        {venue.street}, {venue.city}, {venue.region} {venue.postalCode}
+      </address>
+      <p>{venue.travel}</p>
+      <p>{venue.access}</p>
+      <Button href={directions} kind="quiet">
+        Get directions
+      </Button>
+    </div>
+  </Section>
+  <Section title="Questions" split>
+    <Faq items={faqs} />
+  </Section>
+</BaseLayout>
+
+<style>
+  dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 2px solid currentColor;
+  }
+
+  dt {
+    color: var(--color-band-muted);
+  }
+
+  dd {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: var(--display-weight);
+    line-height: 1.2;
+  }
+
+  .schedule li {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: var(--space-3);
+    padding-block: var(--space-3);
+    border-top: 2px solid var(--color-text);
+  }
+
+  .time {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: var(--display-weight);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--display-leading);
+  }
+
+  .who {
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  .venue {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+    max-width: var(--measure);
+  }
+
+  address {
+    font-size: var(--text-l);
+    font-style: normal;
+  }
+</style>

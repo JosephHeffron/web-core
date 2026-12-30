@@ -1,6 +1,7 @@
 import { createServer, type Server } from 'node:http'
 import { expect, test, type Page } from '@playwright/test'
 import config from '../../site.config.json' with { type: 'json' }
+import { connected, receiverPort, unconnected } from './ports.ts'
 
 // The receiver the site is told to deliver to. Each test decides how it answers.
 let receiver: Server
@@ -21,7 +22,7 @@ test.beforeAll(async ({}, info) => {
       setTimeout(() => response.writeHead(status).end(), 300)
     })
   })
-  await new Promise<void>((done) => receiver.listen(4382, 'localhost', done))
+  await new Promise<void>((done) => receiver.listen(receiverPort, 'localhost', done))
 })
 test.afterAll(() => receiver?.close())
 test.beforeEach(() => {
@@ -73,7 +74,7 @@ test('a failed delivery says so, keeps the text and offers another way', async (
 })
 
 test('a site with no delivery set up does not pretend', async ({ page }) => {
-  await page.goto('http://localhost:4381/contact/')
+  await page.goto(`${unconnected}/contact/`)
   await fill(page)
   await page.locator('form button').click()
   await expect(page.getByRole('status')).toContainText('not connected yet')
@@ -112,7 +113,7 @@ test('posts from another site and oversized posts are refused', async ({ request
   expect(foreign.status()).toBe(403)
   const huge = await request.post('/form-result/', {
     form: { ...form, message: 'x'.repeat(100_000) },
-    headers: { origin: 'http://localhost:4380' },
+    headers: { origin: connected },
   })
   expect(huge.status()).toBeGreaterThanOrEqual(400)
   expect(received).toHaveLength(0)

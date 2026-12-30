@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import config from '../../site.config.json' with { type: 'json' }
+import { unconnected } from './ports.ts'
 
 // A visitor on a phone, from any page to a quote request.
 test('the main action is in reach on a phone and leads to the quote form', async ({
@@ -18,8 +19,7 @@ test('the main action is in reach on a phone and leads to the quote form', async
 })
 
 test('a quote request asks for what is missing, and does not pretend to send', async ({ page }) => {
-  // Port 4381 is the site with no delivery set up.
-  await page.goto('http://localhost:4381/quote/')
+  await page.goto(`${unconnected}/quote/`)
   await page.getByLabel('Name', { exact: true }).fill('Ada Lovelace')
   await page.getByLabel('Phone').fill('555 0100')
   await page.locator('form button').click()
